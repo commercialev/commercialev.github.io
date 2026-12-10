@@ -1,6 +1,6 @@
 {
- "as_of": "2026-11-20",
- "note": "One record per van. Every displayed figure is {\"v\": value, \"src\": [source keys in sources.json]}. Pages render their tables from this file, so change a figure here and rebuild.",
+ "as_of": "2026-12-10",
+ "note": "One record per van. Every displayed figure is {\"v\": value, \"src\": [source keys in sources.json]}. Pages render their tables from this file, so change a figure here and rebuild. range_miles and price_from are plain numbers used only for sorting and sums.",
  "vans": [
   {
    "id": "courier",
@@ -51,7 +51,8 @@
     "src": [
      "whatvan_courier"
     ]
-   }
+   },
+   "range_miles": 207
   },
   {
    "id": "berlingo",
@@ -100,7 +101,8 @@
      "vr_combo"
     ]
    },
-   "price_from": 26800
+   "price_from": 26800,
+   "range_miles": 213
   },
   {
    "id": "kangoo",
@@ -149,7 +151,8 @@
      "whatcar_small"
     ]
    },
-   "price_from": 27665
+   "price_from": 27665,
+   "range_miles": 186
   },
   {
    "id": "etc",
@@ -211,7 +214,8 @@
     "etcustom",
     "etc_ford"
    ],
-   "price_from": 43630
+   "price_from": 43630,
+   "range_miles": 232
   },
   {
    "id": "idb",
@@ -279,7 +283,8 @@
    "cell_src": [
     "idbuzz"
    ],
-   "price_from": 34460
+   "price_from": 34460,
+   "range_miles": 277
   },
   {
    "id": "pv5",
@@ -338,7 +343,8 @@
    "cell_src": [
     "pv5"
    ],
-   "price_from": 22645
+   "price_from": 22645,
+   "range_miles": 258
   },
   {
    "id": "vivaro",
@@ -400,7 +406,8 @@
    "cell_src": [
     "vivaro"
    ],
-   "price_from": 38450
+   "price_from": 38450,
+   "range_miles": 219
   },
   {
    "id": "master",
@@ -437,7 +444,8 @@
      "fw_master"
     ]
    },
-   "price_from": 37500
+   "price_from": 37500,
+   "range_miles": 285
   },
   {
    "id": "esprinter",
@@ -466,7 +474,8 @@
    "cell_note": "{battery} usable in the largest version",
    "cell_src": [
     "esprinter"
-   ]
+   ],
+   "range_miles": 277
   },
   {
    "id": "movano",
@@ -489,7 +498,8 @@
     "src": [
      "hj_movano"
     ]
-   }
+   },
+   "range_miles": 261
   },
   {
    "id": "etransit",
@@ -518,7 +528,8 @@
    "cell_note": "Reported in 2023; Ford's suppliers can differ by market",
    "cell_src": [
     "etransit"
-   ]
+   ],
+   "range_miles": 250
   },
   {
    "id": "farizon",
@@ -548,7 +559,8 @@
      "fn_farizon"
     ]
    },
-   "price_from": 45000
+   "price_from": 45000,
+   "range_miles": 247
   }
  ]
 }

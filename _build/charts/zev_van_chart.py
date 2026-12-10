@@ -12,7 +12,7 @@ import os
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 # Battery-electric share of new UK van sales (SMMT), with a note for a part year.
-SALES = {2024: ('6.3', None), 2025: ('9.5', None), 2026: ('11.0', 'Jan–Oct')}
+SALES = {2024: ('6.3', None), 2025: ('9.5', None), 2026: ('11.1', 'Jan–Nov')}
 TARGET = {2024: 10, 2025: 16, 2026: 24, 2027: 34, 2028: 46, 2029: 58, 2030: 70}
 OPTIONS_2030 = [60, 50, 40]  # 2030 van target options in the 2026 review
 SOURCES = 'Sources: SMMT (via NFDA, Motor Transport, AM Online); GOV.UK. Chart: CommercialEVs.co.uk, CC BY 4.0'
@@ -22,10 +22,20 @@ GREEN, TGT, AMBER = '#22c55e', '#3b4b45', '#f5b942'
 FONT = "Inter, system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif"
 
 
+MONTHS = dict(Jan='January', Feb='February', Mar='March', Apr='April', May='May', Jun='June', Jul='July',
+              Aug='August', Sep='September', Oct='October', Nov='November', Dec='December')
+
+
+def spell(note):
+    """'Jan–Nov' -> 'January to November'."""
+    a, b = note.split('–')
+    return f'{MONTHS[a]} to {MONTHS[b]}'
+
+
 def describe():
     parts = []
     for y, (pct, note) in SALES.items():
-        when = 'from January to October 2026' if note else f'in {y}'
+        when = f'from {spell(note)} {y}' if note else f'in {y}'
         lead = f'{pct}% of new UK van sales {when}' if not parts else f'{pct}% {when}'
         parts.append(f'{lead} against {"a " if not parts else ""}{TARGET[y]}%{" target" if not parts else ""}')
     later = [y for y in TARGET if y not in SALES]

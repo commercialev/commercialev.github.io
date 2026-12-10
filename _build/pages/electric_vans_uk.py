@@ -9,10 +9,10 @@ META = {
     'crumb': 'Electric vans compared',
     'h1': 'Electric vans in the UK: range, payload and price compared',
     'published': '2026-10-05',
-    'modified': '2026-11-20',
+    'modified': '2026-12-10',
 }
 
-BODY = r'''    <p class="meta">Updated 20 November 2026. Every figure links to its source. Specifications vary by version, so check the exact van with the dealer. <a href="/about/">How we check facts</a>.</p>
+BODY = r'''    <p class="meta">Updated 10 December 2026. Every figure links to its source. Specifications vary by version, so check the exact van with the dealer. <a href="/about/">How we check facts</a>.</p>
 
     <section class="summary" aria-label="Quick answer">
       <h2>Quick answer</h2>
@@ -56,6 +56,8 @@ BODY = r'''    <p class="meta">Updated 20 November 2026. Every figure links to i
 
     <h2 id="longest-range">Which electric van has the longest range?</h2>
     <p>The Renault Master E-Tech, at up to 285 miles on the official test, followed by the Volkswagen ID. Buzz Cargo (277 miles) and the Mercedes-Benz eSprinter (277 miles). The longest-range medium vans are the ID. Buzz Cargo and the Kia PV5 Cargo (258 miles). [[idb_spec]] [[pv5_spec]] [[fw_master]] [[fn_esprinter]]</p>
+    <p>The table ranks every van here by its official range, next to what a fully loaded van is likely to manage in a British winter: 60&ndash;70% of the official figure, based on fleet tests. [[winter_range]]</p>
+{{range_table}}
 
     <h2 id="payload">Which electric van carries the most?</h2>
     <p>Among panel vans, the Renault Master E-Tech (up to 1,625kg), the Vauxhall Movano Electric and its twins in 4.25-tonne form (up to 1,480kg) and the Ford E-Transit (up to 1,460kg). The heaviest-payload medium van is the Vauxhall Vivaro Electric and its twins (up to 1,226kg), followed by the Ford E-Transit Custom (up to 1,088kg). [[fw_master]] [[fn_etransit]] [[hj_movano]] [[viv_spec]] [[etc_range]]</p>
@@ -109,8 +111,21 @@ def price_table(data):
             '      <tbody>\n' + '\n'.join(rows) + '\n      </tbody>\n    </table></div>')
 
 
+def range_table(data):
+    rows = []
+    for v in sorted(data['vans'], key=lambda v: -v['range_miles']):
+        name = v.get('compare_name', v['name'].split(' / ')[0])
+        n = v['range_miles']
+        rows.append(f"        <tr><td>{name}</td><td>{v['size'].capitalize()}</td><td>{n} miles {refs(v['range']['src'])}</td>"
+                    f"<td>{round(n * 0.6)}&ndash;{round(n * 0.7)} miles</td></tr>")
+    return ('    <div class="table-wrap"><table class="wide">\n'
+            '      <caption>Electric van range compared, longest first. Winter figures are our estimate at 60&ndash;70% of the official range.</caption>\n'
+            '      <thead><tr><th>Van</th><th>Size</th><th>Official range, up to</th><th>Loaded, in winter (estimate)</th></tr></thead>\n'
+            '      <tbody>\n' + '\n'.join(rows) + '\n      </tbody>\n    </table></div>')
+
+
 def build(data):
-    body = BODY.replace('{{price_table}}', price_table(data))
+    body = BODY.replace('{{price_table}}', price_table(data)).replace('{{range_table}}', range_table(data))
     for size in CAPTIONS:
         body = body.replace('{{vans_table:%s}}' % size, vans_table(data, size))
     return META['slug'], page(**META, body=body)

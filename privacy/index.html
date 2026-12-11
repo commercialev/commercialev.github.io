@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Privacy – CommercialEVs.co.uk</title>
-  <meta name="description" content="What data CommercialEVs.co.uk collects, why, and how to opt out.">
+  <meta name="description" content="What data CommercialEVs.co.uk collects, why, and how to change your cookie choice.">
   <link rel="canonical" href="https://commercialevs.co.uk/privacy/">
   <meta name="robots" content="noindex, follow">
   <meta name="theme-color" content="#0c1512">
@@ -12,16 +12,10 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
 
-  <!-- Google Analytics 4 -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-9Y22D7RMQH"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-9Y22D7RMQH');
-  </script>
+  <!-- Analytics load only after the visitor accepts cookies: see /js/consent.js -->
+  <script src="/js/consent.js?v=1" defer></script>
 
-  <link href="/css/site.css?v=7" rel="stylesheet">
+  <link href="/css/site.css?v=8" rel="stylesheet">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
@@ -42,14 +36,20 @@
 
   <main class="doc">
     <h1>Privacy</h1>
-    <p class="meta">Updated 3 October 2026</p>
+    <p class="meta">Updated 11 December 2026</p>
 
     <p>This site is run by the owner of the domain names CommercialEV.co.uk and CommercialEVs.co.uk. This page explains what data the site collects and why.</p>
 
-    <h2>Analytics</h2>
-    <p>The site uses Google Analytics to count visits and see which pages and buttons are used. Google Analytics sets cookies and records things like the pages you view, your approximate location, and your device and browser. It isn't used to identify you.</p>
+    <h2 id="analytics">Analytics cookies</h2>
+    <p>With your permission, the site uses Google Analytics to count visits and see which pages and buttons are used. It records things like the pages you view, your approximate location, and your device and browser. It isn't used to identify you, and its advertising features are turned off.</p>
+    <p>Google Analytics and Google Tag Manager load only if you choose <strong>Accept</strong> on the cookie banner. If you choose <strong>Reject</strong>, or make no choice, they don't load and no analytics cookies are set. Your choice is saved in your browser so you aren't asked on every page.</p>
+    <p>If you accept, Google Analytics sets these cookies:</p>
+    <ul>
+      <li><code>_ga</code>: tells one visitor from another. It lasts up to 2 years.</li>
+      <li><code>_ga_9Y22D7RMQH</code>: keeps track of your visit. It lasts up to 2 years.</li>
+    </ul>
+    <p>To change your mind, use <strong>Cookie settings</strong> at the bottom of any page. If you withdraw consent, the site deletes these cookies and stops loading Google Analytics. You can also block cookies in your browser or install the <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener">Google Analytics opt-out add-on</a>.</p>
     <p>Google processes this data on the site's behalf. See <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">how Google uses information from sites that use its services</a>.</p>
-    <p>To opt out, block cookies in your browser or install the <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener">Google Analytics opt-out add-on</a>.</p>
 
     <h2>Offer form</h2>
     <p>The "Make an offer" button on the <a href="/domain-for-sale/">domain for sale</a> page opens a Google Form. The details you enter are stored in Google Forms and used only to reply to your enquiry about buying the domains. They aren't sold or shared with anyone else.</p>
@@ -62,7 +62,7 @@
   </main>
 
   <footer class="footer">
-    <p><a href="/">CommercialEVs.co.uk</a> &middot; <a href="/about/">About</a> &middot; <a href="/privacy/">Privacy</a> &middot; <a href="/domain-for-sale/">Domain for sale</a></p>
+    <p><a href="/">CommercialEVs.co.uk</a> &middot; <a href="/about/">About</a> &middot; <a href="/privacy/">Privacy</a> &middot; <a href="/domain-for-sale/">Domain for sale</a><span class="cookie-settings" hidden> &middot; <button type="button" data-cookie-settings>Cookie settings</button></span></p>
     <p class="footer-note">We aren't responsible for the content of <a href="/about/#external-links">external websites</a> linked from this site.</p>
   </footer>
 </body>

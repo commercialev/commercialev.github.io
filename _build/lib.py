@@ -12,7 +12,7 @@ import re
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 SITE = 'https://commercialevs.co.uk'
-CSS_VERSION = 7  # bump when css/site.css changes, here and in hand-written pages
+CSS_VERSION = 8  # bump when css/site.css changes, here and in hand-written pages
 
 NAV = [('/electric-vans-uk/', 'Vans'), ('/electric-trucks-uk/', 'Trucks'), ('/electric-van-batteries/', 'Batteries'),
        ('/electric-van-fleets-uk/', 'Fleets'), ('/charging-an-electric-van/', 'Charging'),
@@ -124,7 +124,7 @@ def page(slug, title, desc, og_desc, crumb, h1, published, modified, body, extra
       {{
         "@type": "BreadcrumbList",
         "itemListElement": [
-          {{ "@type": "ListItem", "position": 1, "name": "CommercialEVs.co.uk", "item": "{SITE}/" }},
+          {{ "@type": "ListItem", "position": 1, "name": "Commercial EVs", "item": "{SITE}/" }},
           {{ "@type": "ListItem", "position": 2, "name": "{crumb}", "item": "{url}" }}
         ]
       }}{extra}
@@ -132,21 +132,8 @@ def page(slug, title, desc, og_desc, crumb, h1, published, modified, body, extra
   }}
   </script>
 
-  <!-- Google Analytics 4 -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-9Y22D7RMQH"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){{dataLayer.push(arguments);}}
-    gtag('js', new Date());
-    gtag('config', 'G-9Y22D7RMQH');
-  </script>
-
-  <!-- Google Tag Manager -->
-  <script>(function(w,d,s,l,i){{w[l]=w[l]||[];w[l].push({{'gtm.start':
-    new Date().getTime(),event:'gtm.js'}});var f=d.getElementsByTagName(s)[0],
-    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-    }})(window,document,'script','dataLayer','GTM-M4XK23H');</script>
+  <!-- Analytics load only after the visitor accepts cookies: see /js/consent.js -->
+  <script src="/js/consent.js?v=1" defer></script>
 
   <link href="/css/site.css?v={CSS_VERSION}" rel="stylesheet">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -154,8 +141,6 @@ def page(slug, title, desc, og_desc, crumb, h1, published, modified, body, extra
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 </head>
 <body>
-  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-M4XK23H" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-
   <header class="topbar">
     <a class="brandlink" href="/">CommercialEVs<span class="tld">.co.uk</span></a>
     <nav class="topnav" aria-label="Guides">
@@ -164,7 +149,7 @@ def page(slug, title, desc, og_desc, crumb, h1, published, modified, body, extra
   </header>
 
   <main class="doc">
-    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / {crumb}</nav>
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Commercial EVs</a> / {crumb}</nav>
 
     <h1>{h1}</h1>
 {body.rstrip()}
@@ -176,7 +161,7 @@ def page(slug, title, desc, og_desc, crumb, h1, published, modified, body, extra
   </main>
 
   <footer class="footer">
-    <p><a href="/">CommercialEVs.co.uk</a> &middot; <a href="/about/">About</a> &middot; <a href="/privacy/">Privacy</a> &middot; <a href="/domain-for-sale/">Domain for sale</a></p>
+    <p><a href="/">CommercialEVs.co.uk</a> &middot; <a href="/about/">About</a> &middot; <a href="/privacy/">Privacy</a> &middot; <a href="/domain-for-sale/">Domain for sale</a><span class="cookie-settings" hidden> &middot; <button type="button" data-cookie-settings>Cookie settings</button></span></p>
     <p class="footer-note">We aren't responsible for the content of <a href="/about/#external-links">external websites</a> linked from this site.</p>
   </footer>
 </body>

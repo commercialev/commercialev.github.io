@@ -44,3 +44,36 @@ python3 _build/check.py          # check every page (links, citations, sitemap, 
 
 Before committing, run both commands. `check.py` also fails if a generated
 page no longer matches a fresh build.
+
+## Monthly refresh
+
+Run this once a month, soon after SMMT publishes the previous month's new van
+registrations (usually in the first week). Dated figures are what search
+engines and AI answers quote, so stale ones cost traffic.
+
+1. **Van sales (SMMT):** update `SALES` in `charts/zev_van_chart.py` with the
+   year-to-date battery-electric share, redraw the chart, and update the
+   figures and alt text on `/commercial-electric-vehicles-uk/` and the
+   homepage stat and quick answer.
+2. **Diesel price (RAC Fuel Watch, start of month):** update the diesel row and
+   the worked figures in `/diesel-vs-electric-vans/#costs`.
+3. **Energy price cap (Ofgem):** the cap changes on 1 January, 1 April, 1 July
+   and 1 October, and Ofgem announces each one about five weeks ahead. Update
+   the home rows on `/diesel-vs-electric-vans/#costs` and
+   `/charging-an-electric-van/#cost`. The zero VAT rate on household
+   electricity runs until 30 June 2027; check it hasn't changed.
+4. **Public charging (Zapmap Charging Price Index):** update the public rows on
+   the same two pages.
+5. **ZEV mandate and grants:** check for a government decision on the ZEV
+   mandate review and any change to the van or truck grants.
+6. **Dates:** for each page you changed, update its "Updated" line, its
+   `dateModified` and its `lastmod` in `sitemap.xml`. If a figure was wrong
+   rather than just out of date, add it to the corrections log on `/about/`.
+7. Run `build.py` and `check.py`.
+
+## Analytics and cookies
+
+Google Analytics 4 and Google Tag Manager load from `/js/consent.js`, and only
+after a visitor accepts on the cookie banner. Don't add Google tags to pages
+directly. If `consent.js` changes, bump its `?v=` number in `lib.py` and the
+hand-written pages.

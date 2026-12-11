@@ -32,7 +32,7 @@ problems = []
 
 def target(url):
     url = url.split('#')[0].split('?')[0]
-    if url.startswith(('/img/', '/css/', '/favicon')):
+    if url.startswith(('/img/', '/css/', '/js/', '/favicon')):
         return url[1:]
     return 'index.html' if url == '/' else url.strip('/') + '/index.html'
 

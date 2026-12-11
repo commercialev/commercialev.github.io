@@ -43,31 +43,16 @@
   }
   </script>
 
-  <!-- Google Analytics 4 -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-9Y22D7RMQH"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-9Y22D7RMQH');
-  </script>
+  <!-- Analytics load only after the visitor accepts cookies: see /js/consent.js -->
+  <script src="/js/consent.js?v=1" defer></script>
 
-  <!-- Google Tag Manager -->
-  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-    })(window,document,'script','dataLayer','GTM-M4XK23H');</script>
-
-  <link href="/css/site.css?v=7" rel="stylesheet">
+  <link href="/css/site.css?v=8" rel="stylesheet">
   <!-- Font loads without blocking first paint -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 </head>
 <body>
-  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-M4XK23H" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-
   <main class="page">
     <h1>
       <span class="label"><span class="dot" aria-hidden="true"></span> Commercial EV domain names for sale</span>
@@ -103,13 +88,17 @@
       <a href="/">Home</a>
       <a href="/about/">About</a>
       <a href="/privacy/">Privacy</a>
+      <button type="button" class="cookie-settings" data-cookie-settings hidden>Cookie settings</button>
     </nav>
     <p class="footer-note">We aren't responsible for the content of <a href="/about/#external-links">external websites</a> linked from this site.</p>
   </footer>
 
   <script>
+    // gtag exists only after the visitor accepts analytics cookies.
     document.getElementById('offer').addEventListener('click', function () {
-      gtag('event', 'generate_lead', { lead_source: 'offer_button' });
+      if (typeof window.gtag === 'function') {
+        window.gtag('event', 'generate_lead', { lead_source: 'offer_button' });
+      }
     });
   </script>
 </body>

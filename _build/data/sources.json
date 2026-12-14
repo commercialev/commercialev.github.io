@@ -34,6 +34,16 @@
    ]
   ]
  },
+ "amazon_hubs": {
+  "label": "How Amazon is making deliveries more sustainable in the UK, Amazon",
+  "links": [
+   [
+    "aboutamazon.eu",
+    "https://www.aboutamazon.eu/news/sustainability/how-amazon-is-making-deliveries-more-sustainable-throughout-the-uk",
+    false
+   ]
+  ]
+ },
  "bath": {
   "label": "Bath Clean Air Zone charges, Fleet News",
   "links": [
@@ -94,6 +104,16 @@
    ]
   ]
  },
+ "brighton_ecargo": {
+  "label": "eCargo bike accelerator project, Brighton & Hove City Council",
+  "links": [
+   [
+    "brighton-hove.gov.uk",
+    "https://www.brighton-hove.gov.uk/travel-and-road-safety/travel-transport-and-road-safety/ecargo-bike-accelerator-project",
+    true
+   ]
+  ]
+ },
  "bristol": {
   "label": "Pay the Bristol Clean Air Zone daily charge, Bristol City Council",
   "links": [
@@ -145,6 +165,16 @@
    [
     "selectcarleasing.co.uk",
     "https://www.selectcarleasing.co.uk/van-leasing/news/article/Volkswagen-plug-in-Caddy-Cargo-eHybrid-launched",
+    false
+   ]
+  ]
+ },
+ "cargo_types": {
+  "label": "Cargo bike types and prices, Team London Bridge",
+  "links": [
+   [
+    "teamlondonbridge.co.uk",
+    "https://www.teamlondonbridge.co.uk/s/Cargo-bike-types.pdf",
     false
    ]
   ]
@@ -259,6 +289,16 @@
    ]
   ]
  },
+ "eapc_500w": {
+  "label": "Proposed changes to legislation for electrically assisted pedal cycles: outcome, GOV.UK",
+  "links": [
+   [
+    "gov.uk",
+    "https://www.gov.uk/government/consultations/smarter-regulation-proposed-changes-to-legislation-for-electrically-assisted-pedal-cycles/outcome/proposed-changes-to-legislation-for-electrically-asisted-pedal-cycles-outcome",
+    true
+   ]
+  ]
+ },
  "ecanter": {
   "label": "First UK operators take delivery of Fuso eCanter, Transport Engineer",
   "links": [
@@ -280,6 +320,16 @@
    [
     "vision-mobility.de",
     "https://vision-mobility.de/en/news/introduction-of-the-mercedes-esprinter-the-electric-star-goes-further-in-the-future-237838.html",
+    false
+   ]
+  ]
+ },
+ "est_ecargo": {
+  "label": "E-cargo bikes: grants and loans, Energy Saving Trust",
+  "links": [
+   [
+    "energysavingtrust.org.uk",
+    "https://energysavingtrust.org.uk/service/e-cargo-bikes/",
     false
    ]
   ]
@@ -370,6 +420,21 @@
    [
     "evguide.uk",
     "https://fleet.evguide.uk/best/cheapest-electric-vans",
+    false
+   ]
+  ]
+ },
+ "evri_cargo": {
+  "label": "Evri plans the UK's biggest pedal-powered parcel fleet, Evri; winter cargo bike trial, Parcel and Postal Technology International",
+  "links": [
+   [
+    "evri.com",
+    "https://evri.com/press/evri-invests-19-million-and-announces-plans-for-uks-biggest-pedal-powered-parcel-delivery-fleet",
+    false
+   ],
+   [
+    "parcelandpostaltechnologyinternational.com",
+    "https://www.parcelandpostaltechnologyinternational.com/news/vehicles-fleet/evri-reports-100-uptime-in-winter-cargo-bike-trial.html",
     false
    ]
   ]
@@ -465,6 +530,21 @@
    [
     "manchester.gov.uk",
     "https://www.manchester.gov.uk/taxis-and-private-hire/clean-air-update-report-july-2025/clean-air-zone-information",
+    true
+   ]
+  ]
+ },
+ "gov_ebike": {
+  "label": "Riding an electric bike: the rules, GOV.UK; EAPCs in Great Britain, DfT",
+  "links": [
+   [
+    "gov.uk",
+    "https://www.gov.uk/electric-bike-rules",
+    true
+   ],
+   [
+    "gov.uk",
+    "https://www.gov.uk/government/publications/electrically-assisted-pedal-cycles-eapcs/electrically-assisted-pedal-cycles-eapcs-in-great-britain-information-sheet",
     true
    ]
   ]
@@ -729,6 +809,16 @@
    ]
   ]
  },
+ "pmd_review": {
+  "label": "Reviewing the law for powered mobility devices, GOV.UK",
+  "links": [
+   [
+    "gov.uk",
+    "https://www.gov.uk/government/consultations/reviewing-the-law-for-powered-mobility-devices/reviewing-the-law-for-powered-mobility-devices",
+    true
+   ]
+  ]
+ },
  "portal": {
   "label": "Using the zero emission vehicle grant portal, GOV.UK",
   "links": [
@@ -854,6 +944,16 @@
    ]
   ]
  },
+ "royalmail_cycles": {
+  "label": "Royal Mail rolls out electric cargo cycles, Parcel and Postal Technology International",
+  "links": [
+   [
+    "parcelandpostaltechnologyinternational.com",
+    "https://www.parcelandpostaltechnologyinternational.com/news/vehicles-fleet/royal-mail-rolls-out-electric-cargo-cycles-for-urban-deliveries.html",
+    false
+   ]
+  ]
+ },
  "sau": {
   "label": "Subsidy Advice Unit report on the Zero Emission Truck and Van grants, GOV.UK",
   "links": [
@@ -941,6 +1041,26 @@
     "battery-tech.net",
     "https://battery-tech.net/battery-markets-news/catl-launches-tectrans-ii-battery-for-commercial-vehicles/",
     false
+   ]
+  ]
+ },
+ "tfl_cargo": {
+  "label": "London's first Cargo Bike Action Plan, TfL",
+  "links": [
+   [
+    "tfl.gov.uk",
+    "https://www.tfl.gov.uk/info-for/media/press-releases/2023/march/london-s-first-cargo-bike-action-plan-launched",
+    true
+   ]
+  ]
+ },
+ "tfl_cargo_safety": {
+  "label": "Cargo bike safety standard, TfL",
+  "links": [
+   [
+    "tfl.gov.uk",
+    "https://content.tfl.gov.uk/cargobikesafetystandardreport.pdf",
+    true
    ]
   ]
  },
@@ -1126,6 +1246,16 @@
     "nissan.co.uk",
     "https://nissan.co.uk/vehicles/new-vehicles/townstar/electric-van.html",
     true
+   ]
+  ]
+ },
+ "westminster_cargo": {
+  "label": "Using cargo bikes for deliveries cuts congestion and pollution, University of Westminster",
+  "links": [
+   [
+    "westminster.ac.uk",
+    "https://www.westminster.ac.uk/news/using-cargo-bikes-for-deliveries-cuts-congestion-and-pollution-in-cities-study-finds",
+    false
    ]
   ]
  },

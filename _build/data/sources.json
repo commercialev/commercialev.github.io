@@ -9,6 +9,16 @@
    ]
   ]
  },
+ "ae_evans": {
+  "label": "Best electric vans 2026, with prices after the grant, Auto Express",
+  "links": [
+   [
+    "autoexpress.co.uk",
+    "https://www.autoexpress.co.uk/best/electric-vans",
+    false
+   ]
+  ]
+ },
  "aesc": {
   "label": "AESC opens Sunderland cell plant, ecomento",
   "links": [
@@ -219,6 +229,16 @@
    ]
   ]
  },
+ "courier_price": {
+  "label": "E-Transit Courier price and van grant, Ford UK",
+  "links": [
+   [
+    "ford.co.uk",
+    "https://www.ford.co.uk/vans-and-pickups/e-transit-courier",
+    false
+   ]
+  ]
+ },
  "custom_phev_hj": {
   "label": "Ford Transit Custom PHEV review 2026, Honest John",
   "links": [
@@ -305,6 +325,16 @@
    [
     "transportengineer.org.uk",
     "https://www.transportengineer.org.uk/content/news/first-uk-operators-take-delivery-of-fuso-ecanter",
+    false
+   ]
+  ]
+ },
+ "enav200_used": {
+  "label": "Used Nissan e-NV200 review, Electrifying.com",
+  "links": [
+   [
+    "electrifying.com",
+    "https://electrifying.com/used-reviews/nissan/e-nv200",
     false
    ]
   ]
@@ -574,6 +604,21 @@
    ]
   ]
  },
+ "grant_list": {
+  "label": "Vans eligible for the Zero Emission Van Grant, GOV.UK and Autotrader",
+  "links": [
+   [
+    "gov.uk",
+    "https://www.gov.uk/plug-in-vehicle-grants/vans",
+    true
+   ],
+   [
+    "autotrader.co.uk",
+    "https://www.autotrader.co.uk/vans/content/here-are-all-the-vans-eligible-for-the-zero-emissions-van-grant",
+    false
+   ]
+  ]
+ },
  "grant_phev": {
   "label": "Zero emission vans eligible for a grant, GOV.UK; plug-in hybrids no longer eligible, Select Van Leasing",
   "links": [
@@ -630,6 +675,26 @@
    [
     "honestjohn.co.uk",
     "https://vans.honestjohn.co.uk/vauxhall/movano-electric",
+    false
+   ]
+  ]
+ },
+ "idb_58": {
+  "label": "ID. Buzz Cargo 58kWh: lower price, 218 miles and the £5,000 grant, Fleet News, Electrifying.com and electrive",
+  "links": [
+   [
+    "fleetnews.co.uk",
+    "https://www.fleetnews.co.uk/news/new-entry-level-vw-id-buzz-cargo-is-cheaper-and-more-capable",
+    false
+   ],
+   [
+    "electrifying.com",
+    "https://www.electrifying.com/blog/article/vw-id-buzz-cargo-gets-more-range-and-lower-price",
+    false
+   ],
+   [
+    "electrive.com",
+    "https://www.electrive.com/2026/08/05/uk-volkswagen-gives-id-buzz-cargo-a-58-kwh-battery-and-v2l/",
     false
    ]
   ]
@@ -705,6 +770,21 @@
    [
     "electrive.com",
     "https://www.electrive.com/2026/01/06/uk-boosts-purchase-grants-for-electric-hgvs-with-six-figure-subsidies",
+    false
+   ]
+  ]
+ },
+ "kangoo_price": {
+  "label": "Kangoo E-Tech 2027 update and UK price, The EV Report; £2,500 grant, Renault UK",
+  "links": [
+   [
+    "theevreport.com",
+    "https://theevreport.com/renault-kangoo-e-tech-electric-52-kwh-battery-2027",
+    false
+   ],
+   [
+    "business.renault.co.uk",
+    "https://business.renault.co.uk/electric-vehicle-range/kangoo-van-etech-electric/in-store-configurator.html",
     false
    ]
   ]
@@ -910,6 +990,21 @@
    [
     "honestjohn.co.uk",
     "https://vans.honestjohn.co.uk/van-news/new-vans/2025-04/kia-reveals-new-pv5-electric-van/",
+    false
+   ]
+  ]
+ },
+ "renault_2027": {
+  "label": "Renault vans 2027 updates, Fleet News and Electric Cars Report",
+  "links": [
+   [
+    "fleetnews.co.uk",
+    "https://www.fleetnews.co.uk/news/renault-vans-2027-updates",
+    false
+   ],
+   [
+    "electriccarsreport.com",
+    "https://electriccarsreport.com/2026/11/renault-updates-its-electric-van-range-for-2027/",
     false
    ]
   ]
@@ -1146,6 +1241,46 @@
     "tfl.gov.uk",
     "https://tfl.gov.uk/modes/driving/check-your-vehicle/",
     true
+   ]
+  ]
+ },
+ "v7e": {
+  "label": "Farizon V7E review, Exchange & Mart; UK launch, The EV Report",
+  "links": [
+   [
+    "exchangeandmart.co.uk",
+    "https://www.exchangeandmart.co.uk/reviews/farizon/v7e/14791",
+    false
+   ],
+   [
+    "theevreport.com",
+    "https://theevreport.com/farizon-v7e-electric-medium-van-launches-in-uk-from-28000",
+    false
+   ]
+  ]
+ },
+ "v7e_gvw": {
+  "label": "Farizon V7E specifications, Vansdirect",
+  "links": [
+   [
+    "vansdirect.co.uk",
+    "https://www.vansdirect.co.uk/blognews/2026-farizon-v7e-everything-you-need-to-know/",
+    false
+   ]
+  ]
+ },
+ "v7e_price": {
+  "label": "Farizon V7E UK price, Farizon UK and Carwow",
+  "links": [
+   [
+    "farizonauto.co.uk",
+    "https://farizonauto.co.uk/article/all-new-farizon-v7-e-the-born-electric-medium-van-designed-for-urban-logistics",
+    false
+   ],
+   [
+    "carwow.co.uk",
+    "https://www.carwow.co.uk/farizon/v7e",
+    false
    ]
   ]
  },

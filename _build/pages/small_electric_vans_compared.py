@@ -9,10 +9,10 @@ META = {
     'crumb': 'Small electric vans compared',
     'h1': 'Small electric vans compared: E-Transit Courier vs Combo Electric vs Kangoo E-Tech vs PV5',
     'published': '2026-11-20',
-    'modified': '2026-11-20',
+    'modified': '2026-12-14',
 }
 
-BODY = r'''    <p class="meta">Updated 20 November 2026. Figures are manufacturers' and reviewers' published specifications, each linked to its source. Specs and prices vary by version and change often, so check the exact van before you buy. We're not paid by any manufacturer or dealer. <a href="/about/">How we check facts</a>.</p>
+BODY = r'''    <p class="meta">Updated 14 December 2026. Figures are manufacturers' and reviewers' published specifications, each linked to its source. Specs and prices vary by version and change often, so check the exact van before you buy. We're not paid by any manufacturer or dealer. <a href="/about/">How we check facts</a>.</p>
     <p>Three families of small electric van are on sale in the UK: the Ford E-Transit Courier, the Vauxhall Combo Electric and its twins, and the Renault Kangoo E-Tech and its twins. We've also included the Kia PV5 Cargo. It's bigger than all three, but What Car? ranks it as the best small electric van of 2026. [[whatcar_small]]</p>
 
     <section class="summary" aria-label="Quick answer">
@@ -20,7 +20,7 @@ BODY = r'''    <p class="meta">Updated 20 November 2026. Figures are manufacture
       <ul>
         <li><strong>Towing:</strong> the Renault Kangoo E-Tech and its twins, rated to tow 1,500kg, twice the 750kg of the E-Transit Courier and Combo Electric. [[whatvan_kangoo]] [[whatvan_courier]] [[whatcar_epartner]]</li>
         <li><strong>Range in a compact van:</strong> the Vauxhall Combo Electric and its twins, at up to 213 miles, with the most payload of the three compact vans, up to 781kg. [[whatcar_epartner]]</li>
-        <li><strong>Lowest price of the compact vans:</strong> the Ford E-Transit Courier, at about £24,500 excluding VAT after the grant, but it has the least load space, 2.9m³. [[whatvan_courier]] [[evguide_cheapest]]</li>
+        <li><strong>Lowest price of the compact vans:</strong> the Renault Kangoo E-Tech, at £26,850 excluding VAT before the £2,500 grant, about £24,350 after. [[kangoo_price]]</li>
         <li><strong>More space, range and faster charging:</strong> the Kia PV5 Cargo, with 4.4–5.1m³, up to 258 miles and 150kW charging, from £22,645 after the larger £5,000 grant. [[pv5_rev]] [[pv5_spec]] [[pv5_dc]] [[pv5_price]]</li>
       </ul>
     </section>
@@ -60,7 +60,7 @@ BODY = r'''    <p class="meta">Updated 20 November 2026. Figures are manufacture
     <p>The Kangoo E-Tech and its twins, at up to 1,500kg braked. [[whatvan_kangoo]] The E-Transit Courier and the Combo Electric and its twins are limited to 750kg. [[whatvan_courier]] [[whatcar_epartner]] We couldn't find a towing figure for the PV5 Cargo in its UK specifications, so check with Kia if you tow.</p>
 
     <h2 id="price">Which small electric van is cheapest?</h2>
-    <p>The Kia PV5 Cargo, from £22,645 excluding VAT after the £5,000 grant, because it's heavy enough to qualify for the larger grant. [[pv5_price]] Of the compact vans, the E-Transit Courier costs £27,000 before the £2,500 grant, about £24,500 after. [[whatvan_courier]] [[evguide_cheapest]] The Combo Electric starts at £26,800 after the grant [[vr_combo]] and the Kangoo E-Tech at a list price of £27,665. [[whatcar_small]] For running costs against a diesel van, see <a href="/diesel-vs-electric-vans/">diesel vs electric vans</a>.</p>
+    <p>The Kia PV5 Cargo, from £22,645 excluding VAT after the £5,000 grant, because it's heavy enough to qualify for the larger grant. [[pv5_price]] Of the compact vans, the Kangoo E-Tech is cheapest, at £26,850 before the £2,500 grant, about £24,350 after. [[kangoo_price]] The 2026 E-Transit Courier costs £28,832 before the grant, about £26,330 after [[courier_price]], and the Combo Electric starts at £26,800 after the grant. [[vr_combo]] Every van ranked by price is in <a href="/cheapest-electric-vans-uk/">the cheapest electric vans</a>. For running costs against a diesel van, see <a href="/diesel-vs-electric-vans/">diesel vs electric vans</a>.</p>
 
     <h2 id="twins">Which small electric vans are the same underneath?</h2>
     <ul>
@@ -71,8 +71,8 @@ BODY = r'''    <p class="meta">Updated 20 November 2026. Figures are manufacture
 
     <h2 id="verdict">Which small electric van suits which job?</h2>
     <ul>
-      <li><strong>Towing a trailer:</strong> Kangoo E-Tech, Townstar EV or eCitan, the only vans here rated to tow 1,500kg.</li>
-      <li><strong>City deliveries on a tight budget:</strong> E-Transit Courier, the cheapest of the compact vans after the grant, if 2.9m³ is enough.</li>
+      <li><strong>Towing a trailer, or the lowest price in a compact van:</strong> Kangoo E-Tech, Townstar EV or eCitan, the only vans here rated to tow 1,500kg. The Kangoo E-Tech is also the cheapest compact van after the grant.</li>
+      <li><strong>City deliveries in the smallest van:</strong> E-Transit Courier, with 2.9m³ of load space and fast charging for its size.</li>
       <li><strong>Longer days with heavier loads:</strong> Combo Electric and its twins, for the most range and payload of the compact vans.</li>
       <li><strong>Pallets, bulky loads or rapid charging:</strong> PV5 Cargo, with the most space and the fastest charging, at the lowest price after the grant.</li>
     </ul>

@@ -11,6 +11,7 @@ hand-written HTML.
 | `/electric-vans-uk/` | `pages/electric_vans_uk.py` + `data/vans.json` |
 | `/medium-electric-vans-compared/` | `pages/medium_electric_vans_compared.py` + `data/vans.json` |
 | `/small-electric-vans-compared/` | `pages/small_electric_vans_compared.py` + `data/vans.json` |
+| `/plug-in-hybrid-vans-uk/` | `pages/plug_in_hybrid_vans_uk.py` |
 | `/electric-van-batteries/` | `pages/electric_van_batteries.py` + `data/vans.json` |
 | `/electric-trucks-uk/` | `pages/electric_trucks_uk.py` |
 | `/clean-air-zones-vans/` | `pages/clean_air_zones_vans.py` + `data/zones.json` |

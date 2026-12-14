@@ -109,6 +109,46 @@
    ]
   ]
  },
+ "bvrla_zev": {
+  "label": "ZEV mandate changes, April 2025, BVRLA",
+  "links": [
+   [
+    "bvrla.co.uk",
+    "https://www.bvrla.co.uk/resource/zero-emission-vehicle-mandate-april-2025-updates.html",
+    false
+   ],
+   [
+    "greencarguide.co.uk",
+    "https://www.greencarguide.co.uk/2025/04/zev-mandate-changes-include-hybrid-cars-and-ice-vans-on-sale-until-2035/",
+    false
+   ]
+  ]
+ },
+ "caddy_ae": {
+  "label": "Volkswagen Caddy Cargo van review, Auto Express",
+  "links": [
+   [
+    "autoexpress.co.uk",
+    "https://www.autoexpress.co.uk/volkswagen/caddy",
+    false
+   ]
+  ]
+ },
+ "caddy_ehybrid": {
+  "label": "Volkswagen Caddy Cargo eHybrid review, Autotrader; launch price, Select Van Leasing",
+  "links": [
+   [
+    "autotrader.co.uk",
+    "https://www.autotrader.co.uk/vans/content/volkswagen-caddy-cargo-ehybrid-review-2025",
+    false
+   ],
+   [
+    "selectcarleasing.co.uk",
+    "https://www.selectcarleasing.co.uk/van-leasing/news/article/Volkswagen-plug-in-Caddy-Cargo-eHybrid-launched",
+    false
+   ]
+  ]
+ },
  "catldaimler": {
   "label": "Daimler Truck and CATL expand partnership, Battery Industry",
   "links": [
@@ -130,6 +170,51 @@
    [
     "ciltuk.org.uk",
     "https://ciltuk.org.uk/news/202601/hgv-zero-emission-transition-consultation/",
+    false
+   ]
+  ]
+ },
+ "connect_phev": {
+  "label": "All-new Transit Connect with plug-in hybrid power, Ford",
+  "links": [
+   [
+    "fromtheroad.ford.com",
+    "https://www.fromtheroad.ford.com/eur/en/articles/2024/ford-pro-reveals-all-new-transit-connect-with-phev-power",
+    false
+   ],
+   [
+    "autoexpress.co.uk",
+    "https://www.autoexpress.co.uk/ford/transit-connect/362161/fancy-new-ford-transit-connect-gets-plug-hybrid-power-68-mile-ev-range",
+    false
+   ]
+  ]
+ },
+ "custom_phev_hj": {
+  "label": "Ford Transit Custom PHEV review 2026, Honest John",
+  "links": [
+   [
+    "honestjohn.co.uk",
+    "https://vans.honestjohn.co.uk/ford/transit-custom-phev",
+    false
+   ]
+  ]
+ },
+ "custom_phev_price": {
+  "label": "Ford Transit Custom PHEV prices, What Van?",
+  "links": [
+   [
+    "whatvan.co.uk",
+    "https://www.whatvan.co.uk/?p=10529",
+    false
+   ]
+  ]
+ },
+ "custom_phev_rac": {
+  "label": "Ford Transit Custom PHEV review, RAC",
+  "links": [
+   [
+    "rac.co.uk",
+    "https://www.rac.co.uk/drive/car-reviews/ford/transit/transit-custom-phev",
     false
    ]
   ]
@@ -405,6 +490,21 @@
    [
     "trans.info",
     "https://trans.info/en/uk-electric-truck-grants-464854",
+    false
+   ]
+  ]
+ },
+ "grant_phev": {
+  "label": "Zero emission vans eligible for a grant, GOV.UK; plug-in hybrids no longer eligible, Select Van Leasing",
+  "links": [
+   [
+    "gov.uk",
+    "https://www.gov.uk/plug-in-vehicle-grants/vans",
+    true
+   ],
+   [
+    "selectcarleasing.co.uk",
+    "https://www.selectcarleasing.co.uk/van-leasing/news/article/Plug-in-Van-Grant-rules-change-hybrids-lose-eligibility",
     false
    ]
   ]
@@ -879,6 +979,26 @@
    ]
   ]
  },
+ "transporter_ehybrid": {
+  "label": "Prices revealed for the Volkswagen Transporter plug-in hybrid, Fleet News",
+  "links": [
+   [
+    "fleetnews.co.uk",
+    "https://www.fleetnews.co.uk/news/prices-revealed-for-first-volkswagen-transporter-plug-in-hybrid",
+    false
+   ]
+  ]
+ },
+ "transporter_ford": {
+  "label": "Transit Custom PHEV-based Volkswagen Transporter eHybrid revealed, Ford Authority",
+  "links": [
+   [
+    "fordauthority.com",
+    "https://fordauthority.com/2026/07/ford-transit-custom-phev-based-vw-transporter-ehybrid-revealed/",
+    false
+   ]
+  ]
+ },
  "tyneside": {
   "label": "Clean Air Zone charges for vans, Peugeot UK research",
   "links": [
@@ -905,6 +1025,16 @@
    [
     "tfl.gov.uk",
     "https://tfl.gov.uk/modes/driving/check-your-vehicle/",
+    true
+   ]
+  ]
+ },
+ "vbc": {
+  "label": "Van benefit charge 2026/27, GOV.UK",
+  "links": [
+   [
+    "gov.uk",
+    "https://www.gov.uk/government/publications/increase-to-van-benefit-charge-and-fuel-benefit-charges-for-cars-and-vans/van-benefit-charge-and-fuel-benefit-charges-for-cars-and-vans-for-tax-year-2026-to-2027",
     true
    ]
   ]

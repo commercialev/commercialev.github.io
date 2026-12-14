@@ -9,10 +9,10 @@ META = {
     'crumb': 'Medium electric vans compared',
     'h1': 'E-Transit Custom vs ID. Buzz Cargo vs Kia PV5 vs Vivaro Electric',
     'published': '2026-10-10',
-    'modified': '2026-10-10',
+    'modified': '2026-12-14',
 }
 
-BODY = r'''    <p class="meta">Updated 10 October 2026. Figures are manufacturers' and reviewers' published specifications, each linked to its source. Specs and prices vary by version and change often, so check the exact van before you buy. We're not paid by any manufacturer or dealer. <a href="/about/">How we check facts</a>.</p>
+BODY = r'''    <p class="meta">Updated 14 December 2026. Figures are manufacturers' and reviewers' published specifications, each linked to its source. Specs and prices vary by version and change often, so check the exact van before you buy. We're not paid by any manufacturer or dealer. <a href="/about/">How we check facts</a>.</p>
     <p>The Ford E-Transit Custom, Volkswagen ID. Buzz Cargo, Kia PV5 Cargo and Vauxhall Vivaro Electric are the medium electric vans UK businesses most often weigh up. Here's how they compare on range, payload, load space, charging, towing and price.</p>
 
     <section class="summary" aria-label="Quick answer">
@@ -60,7 +60,7 @@ BODY = r'''    <p class="meta">Updated 10 October 2026. Figures are manufacturer
     <p>The E-Transit Custom, at up to 2,000kg braked. The ID. Buzz Cargo can tow 1,000kg, or 1,800kg with four-wheel drive (4MOTION), and the Vivaro Electric 1,000kg, well below the 2,500kg of the diesel Vivaro. [[etc_tow]] [[idb_vd]] [[viv_fn]] We couldn't find a towing figure for the PV5 Cargo in its UK specifications, so check with Kia if you tow.</p>
 
     <h2 id="price">Which is cheapest?</h2>
-    <p>The Kia PV5 Cargo, from £27,645 excluding VAT with the standard battery, or £22,645 after the £5,000 grant. [[pv5_price]] The ID. Buzz Cargo starts at £34,460 [[idb_spec]], the Vivaro Electric at £38,450 after the grant [[viv_price]] and the E-Transit Custom at about £43,630 before the grant. [[etc_price]] For running costs against a diesel Transit Custom, see <a href="/diesel-vs-electric-vans/">diesel vs electric vans</a>.</p>
+    <p>The Kia PV5 Cargo, from £27,645 excluding VAT with the standard battery, or £22,645 after the £5,000 grant. [[pv5_price]] The ID. Buzz Cargo is close behind, at £29,995 before the £5,000 grant, or £24,995 after, with the 58kWh battery added in August 2026 (218 miles). [[idb_58]] The Vivaro Electric starts at £38,450 after the grant [[viv_price]] and the E-Transit Custom at about £43,630 before the grant, about £38,630 after. [[etc_price]] [[ae_evans]] The Farizon V7E undercuts them all on a one-tonne payload; see <a href="/cheapest-electric-vans-uk/#tonne">the cheapest one-tonne electric vans</a>. For running costs against a diesel Transit Custom, see <a href="/diesel-vs-electric-vans/">diesel vs electric vans</a>.</p>
 
     <h2 id="verdict">Which van suits which job?</h2>
     <ul>

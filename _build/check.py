@@ -32,7 +32,7 @@ problems = []
 
 def target(url):
     url = url.split('#')[0].split('?')[0]
-    if url.startswith(('/img/', '/css/', '/js/', '/favicon')):
+    if url.startswith(('/img/', '/css/', '/js/', '/fonts/', '/favicon')):
         return url[1:]
     return 'index.html' if url == '/' else url.strip('/') + '/index.html'
 
@@ -65,7 +65,7 @@ for p in pages:
         problems.append(f'{p}: table without table-wrap')
     if f'/css/site.css?v={lib.CSS_VERSION}"' not in s:
         problems.append(f'{p}: stylesheet version is not v={lib.CSS_VERSION}')
-    nav = re.search(r'<nav class="topnav".*?</nav>', s, re.S)
+    nav = re.search(r'<nav class="site-nav".*?</nav>', s, re.S)
     if nav:
         found = [(h, html.unescape(l)) for h, l in re.findall(r'<a href="([^"]+)"[^>]*>([^<]+)</a>', nav.group(0))]
         if found != expected_nav:

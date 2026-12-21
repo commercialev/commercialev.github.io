@@ -7,7 +7,10 @@
   <meta name="description" content="What data CommercialEVs.co.uk collects, why, and how to change your cookie choice.">
   <link rel="canonical" href="https://commercialevs.co.uk/privacy/">
   <meta name="robots" content="noindex, follow">
-  <meta name="theme-color" content="#0c1512">
+  <!-- partial:theme -->
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0b1310" media="(prefers-color-scheme: dark)">
+  <!-- /partial:theme -->
   <link rel="icon" href="/favicon.ico" sizes="48x48">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
@@ -15,28 +18,35 @@
   <!-- Analytics load only after the visitor accepts cookies: see /js/consent.js -->
   <script src="/js/consent.js?v=1" defer></script>
 
-  <link href="/css/site.css?v=8" rel="stylesheet">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <!-- partial:assets -->
+  <link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link href="/css/site.css?v=9" rel="stylesheet">
+  <!-- /partial:assets -->
 </head>
 <body>
-  <header class="topbar">
-    <a class="brandlink" href="/">CommercialEVs<span class="tld">.co.uk</span></a>
-    <nav class="topnav" aria-label="Guides">
-      <a href="/electric-vans-uk/">Vans</a>
-      <a href="/electric-trucks-uk/">Trucks</a>
-      <a href="/electric-van-batteries/">Batteries</a>
-      <a href="/electric-van-fleets-uk/">Fleets</a>
-      <a href="/charging-an-electric-van/">Charging</a>
-      <a href="/diesel-vs-electric-vans/">Diesel vs electric</a>
-      <a href="/commercial-electric-vehicles-uk/">Grants &amp; rules</a>
-    </nav>
+  <!-- partial:header -->
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="sale-strip"><div class="wrap"><p><span class="sale-long">CommercialEVs.co.uk and CommercialEV.co.uk are for sale as a pair.</span><span class="sale-short">This domain is for sale.</span> <a href="/domain-for-sale/">Make an offer</a></p></div></div>
+  <header class="site-header">
+    <div class="wrap site-header-inner">
+      <a class="brand" href="/"><svg class="brand-mark" viewBox="0 0 32 32" width="30" height="30" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M18 4 8 18h7l-2 10 11-15h-7z" fill="#06210f"/></svg><span class="brand-name">CommercialEVs<span class="tld">.co.uk</span></span></a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="/electric-vans-uk/">Vans</a>
+        <a href="/cheapest-electric-vans-uk/">Cheapest</a>
+        <a href="/charging-an-electric-van/">Charging</a>
+        <a href="/diesel-vs-electric-vans/">Diesel vs electric</a>
+        <a href="/commercial-electric-vehicles-uk/">Grants &amp; rules</a>
+        <a href="/electric-trucks-uk/">Trucks</a>
+        <a href="/electric-van-batteries/">Batteries</a>
+        <a href="/electric-van-fleets-uk/">Fleets</a>
+      </nav>
+    </div>
   </header>
+  <!-- /partial:header -->
 
-  <main class="doc">
+  <main id="main" class="doc">
     <h1>Privacy</h1>
-    <p class="meta">Updated 11 December 2026</p>
+    <p class="meta">Updated 21 December 2026</p>
 
     <p>This site is run by the owner of the domain names CommercialEV.co.uk and CommercialEVs.co.uk. This page explains what data the site collects and why.</p>
 
@@ -51,8 +61,17 @@
     <p>To change your mind, use <strong>Cookie settings</strong> at the bottom of any page. If you withdraw consent, the site deletes these cookies and stops loading Google Analytics. You can also block cookies in your browser or install the <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener">Google Analytics opt-out add-on</a>.</p>
     <p>Google processes this data on the site's behalf. See <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">how Google uses information from sites that use its services</a>.</p>
 
-    <h2>Offer form</h2>
-    <p>The "Make an offer" button on the <a href="/domain-for-sale/">domain for sale</a> page opens a Google Form. The details you enter are stored in Google Forms and used only to reply to your enquiry about buying the domains. They aren't sold or shared with anyone else.</p>
+    <h2 id="offers">Offers for the domains</h2>
+    <p>The <a href="/domain-for-sale/">domain for sale</a> page has a form for making an offer. When you send it:</p>
+    <ul>
+      <li>Cloudflare Turnstile checks that you're not a robot. It loads only on that page, when you reach the form, and doesn't set advertising or analytics cookies. To do the check, Cloudflare processes technical details such as your IP address and browser.</li>
+      <li>Your name, email address, company, offer and message go by email to the owner of the domains. They pass through Cloudflare, which runs the form and its email, and aren't stored on this site.</li>
+      <li>They're used only to reply about buying the domains, kept only as long as that takes, and never sold or shared with anyone else.</li>
+    </ul>
+    <p>If the form isn't available, the page links to a Google Form instead. Details you enter there are stored in Google Forms and used in the same way. See <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener">Cloudflare's privacy policy</a> and <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google's privacy policy</a>.</p>
+
+    <h2 id="hosting">Hosting and fonts</h2>
+    <p>The site is hosted on GitHub Pages and delivered through Cloudflare, which process technical details such as IP addresses to serve pages and protect the site from attacks. Fonts are served from this site, so loading a page doesn't send requests to a font service.</p>
 
     <h2 id="other-websites">Other websites</h2>
     <p>This site links to other websites, which have their own privacy policies. We aren't responsible for how those websites collect or use your data.</p>
@@ -61,9 +80,56 @@
     <p>Under UK data protection law you can ask to see, correct or delete data held about you. To do this, use the <a href="https://docs.google.com/forms/d/e/1FAIpQLScv-sFO7Y8Mo2JD8AYKkitkR1Jo4LoIOZL_Y3LjZI6ycY7Xqw/viewform" target="_blank" rel="noopener">enquiry form</a> and say your message is about privacy. You can also complain to the <a href="https://ico.org.uk/make-a-complaint/" target="_blank" rel="noopener">Information Commissioner's Office</a>.</p>
   </main>
 
-  <footer class="footer">
-    <p><a href="/">CommercialEVs.co.uk</a> &middot; <a href="/about/">About</a> &middot; <a href="/privacy/">Privacy</a> &middot; <a href="/domain-for-sale/">Domain for sale</a><span class="cookie-settings" hidden> &middot; <button type="button" data-cookie-settings>Cookie settings</button></span></p>
-    <p class="footer-note">We aren't responsible for the content of <a href="/about/#external-links">external websites</a> linked from this site.</p>
+  <!-- partial:footer -->
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div class="footer-about">
+        <a class="brand" href="/"><svg class="brand-mark" viewBox="0 0 32 32" width="30" height="30" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M18 4 8 18h7l-2 10 11-15h-7z" fill="#06210f"/></svg><span class="brand-name">CommercialEVs<span class="tld">.co.uk</span></span></a>
+        <p>Plain, sourced guides to electric vans, trucks and charging for UK businesses. We're not paid by any manufacturer or dealer.</p>
+      </div>
+      <nav class="footer-col" aria-label="Choose a van">
+        <p class="footer-title">Choose a van</p>
+        <ul>
+          <li><a href="/electric-vans-uk/">Electric vans compared</a></li>
+          <li><a href="/small-electric-vans-compared/">Small vans compared</a></li>
+          <li><a href="/medium-electric-vans-compared/">Medium vans compared</a></li>
+          <li><a href="/cheapest-electric-vans-uk/">Cheapest electric vans</a></li>
+          <li><a href="/plug-in-hybrid-vans-uk/">Plug-in hybrid vans</a></li>
+          <li><a href="/cargo-bikes-for-business/">Cargo bikes for business</a></li>
+        </ul>
+      </nav>
+      <nav class="footer-col" aria-label="Costs, grants and rules">
+        <p class="footer-title">Costs, grants and rules</p>
+        <ul>
+          <li><a href="/charging-an-electric-van/">Charging an electric van</a></li>
+          <li><a href="/diesel-vs-electric-vans/">Diesel vs electric vans</a></li>
+          <li><a href="/clean-air-zones-vans/">Clean air zones and ULEZ</a></li>
+          <li><a href="/commercial-electric-vehicles-uk/">Grants, tax and rules</a></li>
+        </ul>
+      </nav>
+      <nav class="footer-col" aria-label="Trucks, batteries and fleets">
+        <p class="footer-title">Trucks, batteries and fleets</p>
+        <ul>
+          <li><a href="/electric-trucks-uk/">Electric trucks and HGVs</a></li>
+          <li><a href="/electric-van-batteries/">Electric van batteries</a></li>
+          <li><a href="/electric-van-fleets-uk/">Electric van fleets</a></li>
+        </ul>
+      </nav>
+      <nav class="footer-col" aria-label="This site">
+        <p class="footer-title">This site</p>
+        <ul>
+          <li><a href="/about/">About and how we check facts</a></li>
+          <li><a href="/privacy/">Privacy</a></li>
+          <li><a href="/domain-for-sale/">Domain for sale</a></li>
+          <li class="cookie-settings" hidden><button type="button" data-cookie-settings>Cookie settings</button></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="wrap footer-base">
+      <p>CommercialEV.co.uk &amp; CommercialEVs.co.uk are offered for sale as domain names only.</p>
+      <p>We aren't responsible for the content of <a href="/about/#external-links">external websites</a> linked from this site.</p>
+    </div>
   </footer>
+  <!-- /partial:footer -->
 </body>
 </html>

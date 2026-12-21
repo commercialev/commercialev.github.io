@@ -38,10 +38,18 @@ python3 _build/check.py          # check every page (links, citations, sitemap, 
 - **Cite a source:** add it once to `data/sources.json`, then write
   `[[source_key]]` in a page template. Numbers and the sources list are
   generated in order of first use.
-- **Change the stylesheet:** bump `CSS_VERSION` in `lib.py` and the `?v=`
-  number in the hand-written pages, so browsers fetch the new file.
-- **Change the navigation:** edit `NAV` in `lib.py` and the hand-written
-  pages; `check.py` flags any page whose navigation differs.
+- **Change the stylesheet:** bump `CSS_VERSION` in `lib.py` and run
+  `build.py`; it writes the new `?v=` number into every page.
+- **Change the header, footer, navigation or guide cards:** edit them once in
+  `lib.py` (`NAV`, `GUIDES`, `GROUPS`, `header_html()`, `footer_html()`) and
+  run `build.py`. Generated pages get them from `page()`. Hand-written pages
+  get them between `<!-- partial:NAME -->` and `<!-- /partial:NAME -->`
+  markers (`theme`, `assets`, `header`, `footer`, `guides-grouped`,
+  `guides-flat`): never edit inside a marker, because `build.py` overwrites it
+  and `check.py` fails until the page matches.
+- **New guide:** add it to `GUIDES` in `lib.py` (it then appears in the
+  homepage, domain for sale and 404 cards and the footer) and, if it needs a
+  top-level link, to `NAV`.
 - **New page:** add a page or its URL to `sitemap.xml`; `check.py` flags any
   indexable page missing from it.
 
@@ -80,3 +88,18 @@ Google Analytics 4 and Google Tag Manager load from `/js/consent.js`, and only
 after a visitor accepts on the cookie banner. Don't add Google tags to pages
 directly. If `consent.js` changes, bump its `?v=` number in `lib.py` and the
 hand-written pages.
+
+## Fonts and design
+
+Inter is self-hosted from `/fonts/` (SIL Open Font License, `fonts/OFL.txt`),
+so pages make no requests to a font service. `css/site.css` is light by
+default and switches to dark with the visitor's system setting. Colours are
+CSS variables at the top of the file; text colours meet WCAG AA contrast in
+both themes, so check new ones before using them.
+
+## Offer form
+
+The form on `/domain-for-sale/` posts to a Cloudflare Worker in
+`_worker/offer/` (see its README). It stays hidden, with the Google Form
+button in its place, until the form's `data-sitekey` holds the Turnstile site
+key. Its script is `/js/offer.js`.

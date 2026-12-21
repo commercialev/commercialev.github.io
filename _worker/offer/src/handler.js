@@ -25,6 +25,13 @@ function json(status, body) {
   });
 }
 
+// One JSON line per request for Workers Logs. Only the outcome and technical
+// reasons: never names, email addresses, amounts or messages.
+function note(outcome, extra) {
+  console.log(JSON.stringify({ offer: outcome, ...(extra || {}) }));
+}
+const redact = (s) => String(s || '').replace(/[^\s@<>"']+@[^\s@<>"']+/g, '[address]').slice(0, 300);
+
 function list(value) {
   return String(value || '').split(',').map((s) => s.trim().toLowerCase()).filter(Boolean);
 }
@@ -62,7 +69,7 @@ export function validate(body) {
   return { name, email, company, message, offer, token };
 }
 
-export async function verifyTurnstile(token, ip, env, fetchImpl) {
+export async function verifyTurnstile(token, ip, env, fetchImpl, why = () => {}) {
   const form = new FormData();
   form.append('secret', env.TURNSTILE_SECRET);
   form.append('response', token);
@@ -72,13 +79,23 @@ export async function verifyTurnstile(token, ip, env, fetchImpl) {
   try {
     const res = await fetchImpl(SITEVERIFY, { method: 'POST', body: form });
     data = await res.json();
-  } catch {
+  } catch (e) {
+    why({ reason: 'siteverify unreachable', detail: redact(e && e.message) });
     return false;
   }
-  if (!data || data.success !== true) return false;
+  if (!data || data.success !== true) {
+    why({ reason: 'not verified', codes: (data && data['error-codes']) || [] });
+    return false;
+  }
   const hosts = list(env.ALLOWED_HOSTNAMES);
-  if (hosts.length && !hosts.includes(String(data.hostname || '').toLowerCase())) return false;
-  if (data.action && data.action !== 'offer') return false;
+  if (hosts.length && !hosts.includes(String(data.hostname || '').toLowerCase())) {
+    why({ reason: 'wrong hostname', hostname: String(data.hostname || '') });
+    return false;
+  }
+  if (data.action && data.action !== 'offer') {
+    why({ reason: 'wrong action', action: String(data.action) });
+    return false;
+  }
   return true;
 }
 
@@ -140,17 +157,23 @@ export async function handle(request, env, deps) {
   // Only accept posts from our own pages.
   const origins = list(env.ALLOWED_ORIGINS);
   const origin = String(request.headers.get('origin') || '').toLowerCase();
-  if (!origins.includes(origin)) return json(403, { ok: false, error: 'Forbidden.' });
+  if (!origins.includes(origin)) {
+    note('rejected origin', { origin: origin.slice(0, 100) });
+    return json(403, { ok: false, error: 'Forbidden.' });
+  }
   if (!String(request.headers.get('content-type') || '').toLowerCase().startsWith('application/json')) {
+    note('rejected content type');
     return json(415, { ok: false, error: 'Send JSON.' });
   }
   if (Number(request.headers.get('content-length') || 0) > 16384) {
+    note('rejected size');
     return json(413, { ok: false, error: 'Too much data.' });
   }
 
   const ip = request.headers.get('cf-connecting-ip') || '';
   if (env.OFFER_LIMITER && ip) {
     const { success } = await env.OFFER_LIMITER.limit({ key: ip });
+    if (!success) note('rate limited');
     if (!success) return json(429, { ok: false, error: 'Too many offers from your connection. Please try again later.' });
   }
 
@@ -158,13 +181,20 @@ export async function handle(request, env, deps) {
   try {
     body = JSON.parse(await request.text());
   } catch {
+    note('bad json');
     return json(400, { ok: false, error: 'Please fill in the form.' });
   }
   const offer = validate(body);
-  if (offer.spam) return json(200, { ok: true }); // look successful to bots, send nothing
-  if (offer.error) return json(400, { ok: false, error: offer.error, field: offer.field });
+  if (offer.spam) {
+    note('honeypot filled'); // look successful to bots, send nothing
+    return json(200, { ok: true });
+  }
+  if (offer.error) {
+    note('invalid field', { field: offer.field });
+    return json(400, { ok: false, error: offer.error, field: offer.field });
+  }
 
-  if (!(await verifyTurnstile(offer.token, ip, env, deps.fetch))) {
+  if (!(await verifyTurnstile(offer.token, ip, env, deps.fetch, (why) => note('robot check failed', why)))) {
     return json(400, { ok: false, error: 'The robot check failed or expired. Please try it again.', field: 'token' });
   }
 
@@ -172,8 +202,9 @@ export async function handle(request, env, deps) {
   try {
     await env.MAILER.send(new deps.EmailMessage(env.OFFER_FROM, env.OFFER_TO, raw));
   } catch (e) {
-    console.error('offer email failed:', e && e.message); // no personal data in logs
+    note('email failed', { detail: redact(e && e.message) });
     return json(502, { ok: false, error: "Your offer couldn't be sent just now. Please try again, or use the backup form." });
   }
+  note('sent');
   return json(200, { ok: true });
 }

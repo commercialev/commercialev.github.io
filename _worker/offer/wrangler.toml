@@ -27,3 +27,9 @@ simple = { limit = 5, period = 60 }
 OFFER_FROM = "offers@commercialevs.co.uk"
 ALLOWED_ORIGINS = "https://commercialevs.co.uk"
 ALLOWED_HOSTNAMES = "commercialevs.co.uk"
+
+# Workers Logs: one line per request with the outcome only (see note() in
+# src/handler.js), so problems can be traced without storing personal data.
+[observability]
+enabled = true
+head_sampling_rate = 1

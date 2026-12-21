@@ -93,8 +93,8 @@
         <h2 id="offer-title">Make an offer</h2>
         <p class="offer-lede">The two domains are sold together only. Your offer goes straight to the owner.</p>
 
-        <!-- The form stays hidden until data-sitekey holds the Cloudflare Turnstile site key and the Worker in _worker/offer is live. -->
-        <form id="offer-form" class="offer-form" action="/api/offer" method="post" data-sitekey="" hidden novalidate>
+        <!-- data-sitekey is the public Cloudflare Turnstile site key; the Worker in _worker/offer handles /api/offer. Clear it to fall back to the Google Form. -->
+        <form id="offer-form" class="offer-form" action="/api/offer" method="post" data-sitekey="0x4AAAAAAG7Wrhbc4KqjQJuR" hidden novalidate>
           <div class="form-grid">
             <div class="field">
               <label for="offer-name">Your name</label>

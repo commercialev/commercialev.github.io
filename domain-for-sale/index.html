@@ -7,7 +7,10 @@
   <meta name="description" content="CommercialEV.co.uk and CommercialEVs.co.uk: commercial EV domain names for sale as a pair. Exact-match UK domains for electric vans, trucks and EV fleets.">
   <link rel="canonical" href="https://commercialevs.co.uk/domain-for-sale/">
   <meta name="robots" content="index, follow, max-image-preview:large">
-  <meta name="theme-color" content="#0c1512">
+  <!-- partial:theme -->
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0b1310" media="(prefers-color-scheme: dark)">
+  <!-- /partial:theme -->
 
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="CommercialEVs.co.uk">
@@ -46,63 +49,188 @@
   <!-- Analytics load only after the visitor accepts cookies: see /js/consent.js -->
   <script src="/js/consent.js?v=1" defer></script>
 
-  <link href="/css/site.css?v=8" rel="stylesheet">
-  <!-- Font loads without blocking first paint -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <!-- partial:assets -->
+  <link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link href="/css/site.css?v=9" rel="stylesheet">
+  <!-- /partial:assets -->
 </head>
 <body>
-  <main class="page">
-    <h1>
-      <span class="label"><span class="dot" aria-hidden="true"></span> Commercial EV domain names for sale</span>
-      <span class="domain">CommercialEV<span class="tld">.co.uk</span></span>
-      <span class="amp">&amp;</span>
-      <span class="domain">CommercialEVs<span class="tld">.co.uk</span></span>
-    </h1>
+  <!-- partial:header -->
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap site-header-inner">
+      <a class="brand" href="/"><svg class="brand-mark" viewBox="0 0 32 32" width="30" height="30" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M18 4 8 18h7l-2 10 11-15h-7z" fill="#06210f"/></svg><span class="brand-name">CommercialEVs<span class="tld">.co.uk</span></span></a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="/electric-vans-uk/">Vans</a>
+        <a href="/cheapest-electric-vans-uk/">Cheapest</a>
+        <a href="/charging-an-electric-van/">Charging</a>
+        <a href="/diesel-vs-electric-vans/">Diesel vs electric</a>
+        <a href="/commercial-electric-vehicles-uk/">Grants &amp; rules</a>
+        <a href="/electric-trucks-uk/">Trucks</a>
+        <a href="/electric-van-batteries/">Batteries</a>
+        <a href="/electric-van-fleets-uk/">Fleets</a>
+      </nav>
+    </div>
+  </header>
+  <!-- /partial:header -->
 
-    <p class="intro">A matching pair of exact-match .co.uk domains for commercial electric vehicles – electric vans, trucks and EV fleets. Sold together only.</p>
+  <main id="main" class="sale">
+    <section class="hero hero-sale">
+      <div class="wrap">
+        <h1>
+          <span class="label"><span class="dot" aria-hidden="true"></span> Commercial EV domain names for sale</span>
+          <span class="domain">CommercialEV<span class="tld">.co.uk</span></span>
+          <span class="amp">&amp;</span>
+          <span class="domain">CommercialEVs<span class="tld">.co.uk</span></span>
+        </h1>
+        <p class="intro">A matching pair of exact-match .co.uk domains for commercial electric vehicles – electric vans, trucks and EV fleets. Sold together only.</p>
+        <a class="btn" href="#make-offer">Make an offer</a>
+      </div>
+    </section>
 
-    <a class="btn" id="offer" href="https://docs.google.com/forms/d/e/1FAIpQLScv-sFO7Y8Mo2JD8AYKkitkR1Jo4LoIOZL_Y3LjZI6ycY7Xqw/viewform" target="_blank" rel="noopener">Make an offer</a>
+    <div class="wrap sale-grid">
+      <section id="make-offer" class="offer-card" aria-labelledby="offer-title">
+        <h2 id="offer-title">Make an offer</h2>
+        <p class="offer-lede">The two domains are sold together only. Your offer goes straight to the owner.</p>
 
-    <section class="guides-section" aria-labelledby="guides-title">
-      <h2 id="guides-title" class="guides-title">Guides on this site</h2>
+        <!-- The form stays hidden until data-sitekey holds the Cloudflare Turnstile site key and the Worker in _worker/offer is live. -->
+        <form id="offer-form" class="offer-form" action="/api/offer" method="post" data-sitekey="" hidden novalidate>
+          <div class="form-grid">
+            <div class="field">
+              <label for="offer-name">Your name</label>
+              <input id="offer-name" name="name" type="text" autocomplete="name" maxlength="100" required>
+            </div>
+            <div class="field">
+              <label for="offer-email">Email</label>
+              <input id="offer-email" name="email" type="email" autocomplete="email" maxlength="254" required>
+            </div>
+            <div class="field">
+              <label for="offer-company">Company <span class="optional">(optional)</span></label>
+              <input id="offer-company" name="company" type="text" autocomplete="organization" maxlength="120">
+            </div>
+            <div class="field">
+              <label for="offer-amount">Your offer for both domains</label>
+              <div class="money"><span aria-hidden="true">£</span><input id="offer-amount" name="offer" type="text" inputmode="numeric" autocomplete="off" maxlength="14" required aria-describedby="offer-amount-hint"></div>
+              <p class="hint" id="offer-amount-hint">In pounds, for example 5,000.</p>
+            </div>
+            <div class="field field-full">
+              <label for="offer-message">Message <span class="optional">(optional)</span></label>
+              <textarea id="offer-message" name="message" rows="4" maxlength="2000"></textarea>
+            </div>
+            <div class="hp" aria-hidden="true">
+              <label for="offer-website">Leave this empty</label>
+              <input id="offer-website" name="website" type="text" tabindex="-1" autocomplete="off">
+            </div>
+            <div class="field field-full">
+              <div id="offer-turnstile" class="turnstile"></div>
+            </div>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn">Send offer</button>
+            <p class="form-status" role="status" aria-live="polite"></p>
+          </div>
+          <p class="form-privacy">We use your details only to reply about the domains. Cloudflare Turnstile checks that you're not a robot. <a href="/privacy/#offers">How we handle offers</a>.</p>
+        </form>
+
+        <div class="offer-done" tabindex="-1" hidden>
+          <p class="offer-done-title">Thanks, your offer has been sent.</p>
+          <p>Any reply will go to the email address you gave.</p>
+        </div>
+
+        <div class="offer-fallback">
+          <a class="btn" id="offer" href="https://docs.google.com/forms/d/e/1FAIpQLScv-sFO7Y8Mo2JD8AYKkitkR1Jo4LoIOZL_Y3LjZI6ycY7Xqw/viewform" target="_blank" rel="noopener">Make an offer</a>
+          <p class="note">Opens a short Google Form in a new tab.</p>
+        </div>
+        <p class="offer-backup" hidden>Problem with the form? <a href="https://docs.google.com/forms/d/e/1FAIpQLScv-sFO7Y8Mo2JD8AYKkitkR1Jo4LoIOZL_Y3LjZI6ycY7Xqw/viewform" target="_blank" rel="noopener">Use the backup form</a>.</p>
+      </section>
+
+      <aside class="sale-facts" aria-labelledby="facts-title">
+        <h2 id="facts-title">What's for sale</h2>
+        <ul class="facts">
+          <li><strong>CommercialEV.co.uk</strong>The exact-match .co.uk for "commercial EV".</li>
+          <li><strong>CommercialEVs.co.uk</strong>The plural, and the address this site uses.</li>
+          <li><strong>Sold together only</strong>The two domains aren't sold separately.</li>
+          <li><strong>Domain names only</strong>The sale is for the two domain names.</li>
+        </ul>
+      </aside>
+    </div>
+
+    <section class="home-section sale-guides" aria-labelledby="guides-title">
+      <div class="wrap">
+        <h2 id="guides-title" class="section-title">Guides on this site</h2>
+        <!-- partial:guides-flat -->
       <nav class="guides" aria-label="Guides">
         <a href="/electric-vans-uk/"><strong>Electric vans compared</strong><span>Range, payload and price for every main UK model</span></a>
         <a href="/small-electric-vans-compared/"><strong>Small electric vans head to head</strong><span>E-Transit Courier vs Combo Electric vs Kangoo E-Tech vs Kia PV5</span></a>
         <a href="/medium-electric-vans-compared/"><strong>Medium electric vans head to head</strong><span>E-Transit Custom vs ID. Buzz Cargo vs Kia PV5 vs Vivaro Electric</span></a>
         <a href="/cheapest-electric-vans-uk/"><strong>Cheapest electric vans</strong><span>New electric vans ranked by price after the grant, from £22,645 plus VAT</span></a>
-        <a href="/electric-trucks-uk/"><strong>Electric trucks and HGVs</strong><span>The 2026 truck grant, models and range, and when new diesel lorries end</span></a>
-        <a href="/electric-van-batteries/"><strong>Who makes electric van batteries?</strong><span>CATL, LG and more: the battery in each van, LFP vs NMC and prices</span></a>
-        <a href="/charging-an-electric-van/"><strong>Charging an electric van</strong><span>How long it takes, what it costs, and chargers for home and depot</span></a>
-        <a href="/diesel-vs-electric-vans/"><strong>Diesel vs electric vans</strong><span>Cost per mile, tax, ULEZ and when new diesel vans end</span></a>
         <a href="/plug-in-hybrid-vans-uk/"><strong>Plug-in hybrid vans</strong><span>Caddy eHybrid, Transit Connect, Transporter and Transit Custom PHEV: range, grants and tax</span></a>
         <a href="/cargo-bikes-for-business/"><strong>Cargo bikes for business</strong><span>E-cargo bike rules, costs and funding, and cargo bikes vs vans for last-mile delivery</span></a>
+        <a href="/charging-an-electric-van/"><strong>Charging an electric van</strong><span>How long it takes, what it costs, and chargers for home and depot</span></a>
+        <a href="/diesel-vs-electric-vans/"><strong>Diesel vs electric vans</strong><span>Cost per mile, tax, ULEZ and when new diesel vans end</span></a>
         <a href="/clean-air-zones-vans/"><strong>Clean air zones and ULEZ for vans</strong><span>Daily charges, hours and yearly costs in every UK zone, and what electric vans pay</span></a>
-        <a href="/commercial-electric-vehicles-uk/"><strong>Grants, tax and rules</strong><span>The plug-in van grant, the ZEV mandate and van tax</span></a>
+        <a href="/commercial-electric-vehicles-uk/"><strong>Grants, tax and rules</strong><span>The plug-in van grant, the ZEV mandate and driving a heavier electric van on a car licence</span></a>
+        <a href="/electric-trucks-uk/"><strong>Electric trucks and HGVs</strong><span>The 2026 truck grant, models and range, and when new diesel lorries end</span></a>
+        <a href="/electric-van-batteries/"><strong>Who makes electric van batteries?</strong><span>CATL, LG and more: the battery in each van, LFP vs NMC and prices</span></a>
         <a href="/electric-van-fleets-uk/"><strong>The UK's biggest electric van fleets</strong><span>Royal Mail, Openreach, DPD, Tesco and more, and the vans they use</span></a>
       </nav>
+        <!-- /partial:guides-flat -->
+      </div>
     </section>
   </main>
 
-  <footer class="footer">
-    <p>CommercialEV.co.uk &amp; CommercialEVs.co.uk are offered for sale as domain names only.</p>
-    <nav class="footer-links" aria-label="Site">
-      <a href="/">Home</a>
-      <a href="/about/">About</a>
-      <a href="/privacy/">Privacy</a>
-      <button type="button" class="cookie-settings" data-cookie-settings hidden>Cookie settings</button>
-    </nav>
-    <p class="footer-note">We aren't responsible for the content of <a href="/about/#external-links">external websites</a> linked from this site.</p>
+  <!-- partial:footer -->
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div class="footer-about">
+        <a class="brand" href="/"><svg class="brand-mark" viewBox="0 0 32 32" width="30" height="30" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M18 4 8 18h7l-2 10 11-15h-7z" fill="#06210f"/></svg><span class="brand-name">CommercialEVs<span class="tld">.co.uk</span></span></a>
+        <p>Plain, sourced guides to electric vans, trucks and charging for UK businesses. We're not paid by any manufacturer or dealer.</p>
+      </div>
+      <nav class="footer-col" aria-label="Choose a van">
+        <p class="footer-title">Choose a van</p>
+        <ul>
+          <li><a href="/electric-vans-uk/">Electric vans compared</a></li>
+          <li><a href="/small-electric-vans-compared/">Small vans compared</a></li>
+          <li><a href="/medium-electric-vans-compared/">Medium vans compared</a></li>
+          <li><a href="/cheapest-electric-vans-uk/">Cheapest electric vans</a></li>
+          <li><a href="/plug-in-hybrid-vans-uk/">Plug-in hybrid vans</a></li>
+          <li><a href="/cargo-bikes-for-business/">Cargo bikes for business</a></li>
+        </ul>
+      </nav>
+      <nav class="footer-col" aria-label="Costs, grants and rules">
+        <p class="footer-title">Costs, grants and rules</p>
+        <ul>
+          <li><a href="/charging-an-electric-van/">Charging an electric van</a></li>
+          <li><a href="/diesel-vs-electric-vans/">Diesel vs electric vans</a></li>
+          <li><a href="/clean-air-zones-vans/">Clean air zones and ULEZ</a></li>
+          <li><a href="/commercial-electric-vehicles-uk/">Grants, tax and rules</a></li>
+        </ul>
+      </nav>
+      <nav class="footer-col" aria-label="Trucks, batteries and fleets">
+        <p class="footer-title">Trucks, batteries and fleets</p>
+        <ul>
+          <li><a href="/electric-trucks-uk/">Electric trucks and HGVs</a></li>
+          <li><a href="/electric-van-batteries/">Electric van batteries</a></li>
+          <li><a href="/electric-van-fleets-uk/">Electric van fleets</a></li>
+        </ul>
+      </nav>
+      <nav class="footer-col" aria-label="This site">
+        <p class="footer-title">This site</p>
+        <ul>
+          <li><a href="/about/">About and how we check facts</a></li>
+          <li><a href="/privacy/">Privacy</a></li>
+          <li><a href="/domain-for-sale/">Domain for sale</a></li>
+          <li class="cookie-settings" hidden><button type="button" data-cookie-settings>Cookie settings</button></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="wrap footer-base">
+      <p>CommercialEV.co.uk &amp; CommercialEVs.co.uk are offered for sale as domain names only.</p>
+      <p>We aren't responsible for the content of <a href="/about/#external-links">external websites</a> linked from this site.</p>
+    </div>
   </footer>
+  <!-- /partial:footer -->
 
-  <script>
-    // gtag exists only after the visitor accepts analytics cookies.
-    document.getElementById('offer').addEventListener('click', function () {
-      if (typeof window.gtag === 'function') {
-        window.gtag('event', 'generate_lead', { lead_source: 'offer_button' });
-      }
-    });
-  </script>
+  <script src="/js/offer.js?v=1" defer></script>
 </body>
 </html>

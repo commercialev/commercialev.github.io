@@ -7,7 +7,10 @@
   <meta name="description" content="Sourced UK guides to commercial EVs: electric commercial vehicles from small vans to HGVs, with range, prices, charging, running costs and grants.">
   <link rel="canonical" href="https://commercialevs.co.uk/">
   <meta name="robots" content="index, follow, max-image-preview:large">
-  <meta name="theme-color" content="#0c1512">
+  <!-- partial:theme -->
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0b1310" media="(prefers-color-scheme: dark)">
+  <!-- /partial:theme -->
 
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="CommercialEVs.co.uk">
@@ -65,81 +68,193 @@
   <!-- Analytics load only after the visitor accepts cookies: see /js/consent.js -->
   <script src="/js/consent.js?v=1" defer></script>
 
-  <link href="/css/site.css?v=8" rel="stylesheet">
-  <!-- Font loads without blocking first paint -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <!-- partial:assets -->
+  <link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link href="/css/site.css?v=9" rel="stylesheet">
+  <!-- /partial:assets -->
 </head>
 <body>
-  <main class="page hub">
-    <span class="label"><span class="dot" aria-hidden="true"></span> UK commercial EV guides</span>
-    <h1>Commercial EVs in the&nbsp;UK</h1>
-    <p class="meta hub-meta">Updated 14 December 2026</p>
-
-    <p class="intro">Plain, sourced guides to electric commercial vehicles for UK businesses: which electric van or truck to buy, what charging costs, how it compares with diesel, and the grants and rules that apply.</p>
-
-    <section class="summary hub-answer" aria-labelledby="answer-title">
-      <h2 id="answer-title">Quick answer</h2>
-      <p>Commercial EVs are battery-electric vehicles used for work: mainly vans, plus trucks, minibuses and coaches. In the UK, 11.1% of new vans sold from January to November 2026 were electric, short of the ZEV mandate's 24% target. Small, medium and large electric vans offer 186 to 285 miles of official range, and grants take up to £5,000 off a new van and up to £81,000 off the heaviest trucks.</p>
-    </section>
-
-    <a class="news" href="/commercial-electric-vehicles-uk/#zev-review"><strong>ZEV mandate review:</strong> the consultation on van targets has closed and a decision is awaited. See what's proposed</a>
-
-    <section class="guides-section" aria-labelledby="guides-title">
-      <h2 id="guides-title" class="guides-title">Guides</h2>
-      <nav class="guides" aria-label="Guides">
-        <a href="/electric-vans-uk/"><strong>Electric vans compared</strong><span>Range, payload and price for every main UK model</span></a>
-        <a href="/small-electric-vans-compared/"><strong>Small electric vans head to head</strong><span>E-Transit Courier vs Combo Electric vs Kangoo E-Tech vs Kia PV5</span></a>
-        <a href="/medium-electric-vans-compared/"><strong>Medium electric vans head to head</strong><span>E-Transit Custom vs ID. Buzz Cargo vs Kia PV5 vs Vivaro Electric</span></a>
-        <a href="/cheapest-electric-vans-uk/"><strong>Cheapest electric vans</strong><span>New electric vans ranked by price after the grant, from £22,645 plus VAT</span></a>
-        <a href="/electric-trucks-uk/"><strong>Electric trucks and HGVs</strong><span>The 2026 truck grant, models and range, and when new diesel lorries end</span></a>
-        <a href="/electric-van-batteries/"><strong>Who makes electric van batteries?</strong><span>CATL, LG and more: the battery in each van, LFP vs NMC and prices</span></a>
-        <a href="/charging-an-electric-van/"><strong>Charging an electric van</strong><span>How long it takes, what it costs, and chargers for home and depot</span></a>
-        <a href="/diesel-vs-electric-vans/"><strong>Diesel vs electric vans</strong><span>Cost per mile, tax, ULEZ and when new diesel vans end</span></a>
-        <a href="/plug-in-hybrid-vans-uk/"><strong>Plug-in hybrid vans</strong><span>Caddy eHybrid, Transit Connect, Transporter and Transit Custom PHEV: range, grants and tax</span></a>
-        <a href="/cargo-bikes-for-business/"><strong>Cargo bikes for business</strong><span>E-cargo bike rules, costs and funding, and cargo bikes vs vans for last-mile delivery</span></a>
-        <a href="/clean-air-zones-vans/"><strong>Clean air zones and ULEZ for vans</strong><span>Daily charges, hours and yearly costs in every UK zone, and what electric vans pay</span></a>
-        <a href="/commercial-electric-vehicles-uk/"><strong>Grants, tax and rules</strong><span>The plug-in van grant, the ZEV mandate and driving a heavier electric van on a car licence</span></a>
-        <a href="/electric-van-fleets-uk/"><strong>The UK's biggest electric van fleets</strong><span>Royal Mail, Openreach, DPD, Tesco and more, and the vans they use</span></a>
+  <!-- partial:header -->
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="sale-strip"><div class="wrap"><p><span class="sale-long">CommercialEVs.co.uk and CommercialEV.co.uk are for sale as a pair.</span><span class="sale-short">This domain is for sale.</span> <a href="/domain-for-sale/">Make an offer</a></p></div></div>
+  <header class="site-header">
+    <div class="wrap site-header-inner">
+      <a class="brand" href="/"><svg class="brand-mark" viewBox="0 0 32 32" width="30" height="30" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M18 4 8 18h7l-2 10 11-15h-7z" fill="#06210f"/></svg><span class="brand-name">CommercialEVs<span class="tld">.co.uk</span></span></a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="/electric-vans-uk/">Vans</a>
+        <a href="/cheapest-electric-vans-uk/">Cheapest</a>
+        <a href="/charging-an-electric-van/">Charging</a>
+        <a href="/diesel-vs-electric-vans/">Diesel vs electric</a>
+        <a href="/commercial-electric-vehicles-uk/">Grants &amp; rules</a>
+        <a href="/electric-trucks-uk/">Trucks</a>
+        <a href="/electric-van-batteries/">Batteries</a>
+        <a href="/electric-van-fleets-uk/">Fleets</a>
       </nav>
+    </div>
+  </header>
+  <!-- /partial:header -->
+
+  <main id="main" class="home">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="dot" aria-hidden="true"></span> UK commercial EV guides</p>
+          <h1>Commercial EVs in the&nbsp;UK</h1>
+          <p class="intro">Plain, sourced guides to electric commercial vehicles for UK businesses: which electric van or truck to buy, what charging costs, how it compares with diesel, and the grants and rules that apply.</p>
+          <div class="hero-actions">
+            <a class="btn" href="/electric-vans-uk/">Compare electric vans</a>
+            <a class="btn btn-ghost" href="/cheapest-electric-vans-uk/">See the cheapest</a>
+          </div>
+          <p class="meta hub-meta">Updated 14 December 2026</p>
+        </div>
+        <ul class="stats" aria-label="Key figures">
+          <li><a class="stat" href="/commercial-electric-vehicles-uk/#market"><strong>11.1%</strong><span>of new vans sold in January to November 2026 were electric, against a 24% target</span></a></li>
+          <li><a class="stat" href="/cheapest-electric-vans-uk/"><strong>£22,645</strong><span>for the cheapest new electric van, excluding VAT, after the grant</span></a></li>
+          <li><a class="stat" href="/electric-vans-uk/#longest-range"><strong>285 miles</strong><span>the longest official range of any electric van on sale</span></a></li>
+          <li><a class="stat" href="/commercial-electric-vehicles-uk/#grant"><strong>£5,000</strong><span>the most the grant takes off a new electric van</span></a></li>
+        </ul>
+      </div>
     </section>
 
-    <section class="hub-about" aria-labelledby="what-title">
-      <h2 id="what-title">What is a commercial EV?</h2>
-      <p>A commercial EV is a battery-electric vehicle used for work: mostly vans, but also trucks and lorries (eHGVs), minibuses and coaches. In the UK:</p>
-      <ul>
-        <li>Battery-electric vans were 11.1% of new van sales from January to November 2026, against a ZEV mandate target of 24%. By October, more had already been sold than in the whole of 2025. <a href="/commercial-electric-vehicles-uk/#market">Sales and targets</a></li>
-        <li>About 113,000 zero-emission vans were licensed in the UK at the end of 2025, 2.3% of the 4.88 million on the road. <a href="/diesel-vs-electric-vans/#fleet">How many electric vans</a></li>
-        <li>587 zero-emission HGVs were registered in 2025, 1.4% of new HGVs. <a href="/electric-trucks-uk/#market">Electric trucks</a></li>
-        <li>Grants take up to £5,000 off a new electric van and up to £81,000 off the heaviest electric trucks. <a href="/commercial-electric-vehicles-uk/#grant">Van and truck grants</a></li>
-        <li>The cheapest new electric van, the Kia PV5 Cargo, costs £22,645 excluding VAT after the grant. <a href="/cheapest-electric-vans-uk/">Cheapest electric vans</a></li>
-        <li>New petrol and diesel vans can be sold until 2035, and new diesel HGVs until 2035 or 2040, depending on weight. <a href="/diesel-vs-electric-vans/#ban">When diesel ends</a></li>
-      </ul>
-      <p>Each figure is sourced on the linked guide.</p>
+    <section class="home-section home-intro">
+      <div class="wrap intro-grid">
+        <section class="summary hub-answer" aria-labelledby="answer-title">
+          <h2 id="answer-title">Quick answer</h2>
+          <p>Commercial EVs are battery-electric vehicles used for work: mainly vans, plus trucks, minibuses and coaches. In the UK, 11.1% of new vans sold from January to November 2026 were electric, short of the ZEV mandate's 24% target. Small, medium and large electric vans offer 186 to 285 miles of official range, and grants take up to £5,000 off a new van and up to £81,000 off the heaviest trucks.</p>
+        </section>
+        <a class="news" href="/commercial-electric-vehicles-uk/#zev-review"><span class="news-label">Latest</span><strong>ZEV mandate review:</strong> the consultation on van targets has closed and a decision is awaited. See what's proposed</a>
+      </div>
     </section>
 
-    <section class="hub-about" aria-labelledby="types-title">
-      <h2 id="types-title">Which commercial EVs can you buy in the UK?</h2>
-      <ul>
-        <li><strong>Small electric vans</strong>, under 2.5 tonnes, such as the Ford E-Transit Courier, Vauxhall Combo Electric and Renault Kangoo E-Tech: 186 to 213 miles of official range and a grant of up to £2,500. <a href="/small-electric-vans-compared/">Small vans compared</a></li>
-        <li><strong>Medium electric vans</strong>, such as the Ford E-Transit Custom, Volkswagen ID. Buzz Cargo, Kia PV5 and Vauxhall Vivaro Electric: 219 to 277 miles. <a href="/medium-electric-vans-compared/">Medium vans compared</a></li>
-        <li><strong>Large electric vans</strong>, such as the Renault Master E-Tech, Mercedes-Benz eSprinter and Ford E-Transit: up to 285 miles, and up to 4.25 tonnes on a car licence. <a href="/electric-vans-uk/#large">Large vans</a></li>
-        <li><strong>Electric cargo bikes</strong>, for last-mile deliveries in town and city centres: no licence needed, but they carry about 150&ndash;200kg. <a href="/cargo-bikes-for-business/">Cargo bikes for business</a></li>
-        <li><strong>Electric trucks and HGVs</strong>, over 3.5 tonnes, with grants of up to £81,000 for the heaviest. <a href="/electric-trucks-uk/">Electric trucks</a></li>
-      </ul>
-      <p>Two things to plan for: a loaded electric van in winter manages about 60&ndash;70% of its official range (<a href="/electric-vans-uk/#real-range">real-world range</a>), and charging at home or a depot is what makes it cheaper to run than diesel (<a href="/diesel-vs-electric-vans/#costs">running costs</a>).</p>
+    <section class="home-section" id="guides" aria-labelledby="guides-title">
+      <div class="wrap">
+        <h2 id="guides-title" class="section-title">Guides</h2>
+        <!-- partial:guides-grouped -->
+        <div class="guide-group">
+          <h3>Choose a van</h3>
+          <nav class="guides" aria-label="Choose a van">
+            <a href="/electric-vans-uk/"><strong>Electric vans compared</strong><span>Range, payload and price for every main UK model</span></a>
+            <a href="/small-electric-vans-compared/"><strong>Small electric vans head to head</strong><span>E-Transit Courier vs Combo Electric vs Kangoo E-Tech vs Kia PV5</span></a>
+            <a href="/medium-electric-vans-compared/"><strong>Medium electric vans head to head</strong><span>E-Transit Custom vs ID. Buzz Cargo vs Kia PV5 vs Vivaro Electric</span></a>
+            <a href="/cheapest-electric-vans-uk/"><strong>Cheapest electric vans</strong><span>New electric vans ranked by price after the grant, from £22,645 plus VAT</span></a>
+            <a href="/plug-in-hybrid-vans-uk/"><strong>Plug-in hybrid vans</strong><span>Caddy eHybrid, Transit Connect, Transporter and Transit Custom PHEV: range, grants and tax</span></a>
+            <a href="/cargo-bikes-for-business/"><strong>Cargo bikes for business</strong><span>E-cargo bike rules, costs and funding, and cargo bikes vs vans for last-mile delivery</span></a>
+          </nav>
+        </div>
+        <div class="guide-group">
+          <h3>Costs, grants and rules</h3>
+          <nav class="guides" aria-label="Costs, grants and rules">
+            <a href="/charging-an-electric-van/"><strong>Charging an electric van</strong><span>How long it takes, what it costs, and chargers for home and depot</span></a>
+            <a href="/diesel-vs-electric-vans/"><strong>Diesel vs electric vans</strong><span>Cost per mile, tax, ULEZ and when new diesel vans end</span></a>
+            <a href="/clean-air-zones-vans/"><strong>Clean air zones and ULEZ for vans</strong><span>Daily charges, hours and yearly costs in every UK zone, and what electric vans pay</span></a>
+            <a href="/commercial-electric-vehicles-uk/"><strong>Grants, tax and rules</strong><span>The plug-in van grant, the ZEV mandate and driving a heavier electric van on a car licence</span></a>
+          </nav>
+        </div>
+        <div class="guide-group">
+          <h3>Trucks, batteries and fleets</h3>
+          <nav class="guides" aria-label="Trucks, batteries and fleets">
+            <a href="/electric-trucks-uk/"><strong>Electric trucks and HGVs</strong><span>The 2026 truck grant, models and range, and when new diesel lorries end</span></a>
+            <a href="/electric-van-batteries/"><strong>Who makes electric van batteries?</strong><span>CATL, LG and more: the battery in each van, LFP vs NMC and prices</span></a>
+            <a href="/electric-van-fleets-uk/"><strong>The UK's biggest electric van fleets</strong><span>Royal Mail, Openreach, DPD, Tesco and more, and the vans they use</span></a>
+          </nav>
+        </div>
+        <!-- /partial:guides-grouped -->
+      </div>
+    </section>
+
+    <section class="home-section home-about">
+      <div class="wrap hub-columns">
+        <section class="hub-about" aria-labelledby="what-title">
+          <h2 id="what-title">What is a commercial EV?</h2>
+          <p>A commercial EV is a battery-electric vehicle used for work: mostly vans, but also trucks and lorries (eHGVs), minibuses and coaches. In the UK:</p>
+          <ul>
+            <li>Battery-electric vans were 11.1% of new van sales from January to November 2026, against a ZEV mandate target of 24%. By October, more had already been sold than in the whole of 2025. <a href="/commercial-electric-vehicles-uk/#market">Sales and targets</a></li>
+            <li>About 113,000 zero-emission vans were licensed in the UK at the end of 2025, 2.3% of the 4.88 million on the road. <a href="/diesel-vs-electric-vans/#fleet">How many electric vans</a></li>
+            <li>587 zero-emission HGVs were registered in 2025, 1.4% of new HGVs. <a href="/electric-trucks-uk/#market">Electric trucks</a></li>
+            <li>Grants take up to £5,000 off a new electric van and up to £81,000 off the heaviest electric trucks. <a href="/commercial-electric-vehicles-uk/#grant">Van and truck grants</a></li>
+            <li>The cheapest new electric van, the Kia PV5 Cargo, costs £22,645 excluding VAT after the grant. <a href="/cheapest-electric-vans-uk/">Cheapest electric vans</a></li>
+            <li>New petrol and diesel vans can be sold until 2035, and new diesel HGVs until 2035 or 2040, depending on weight. <a href="/diesel-vs-electric-vans/#ban">When diesel ends</a></li>
+          </ul>
+          <p>Each figure is sourced on the linked guide.</p>
+        </section>
+
+        <section class="hub-about" aria-labelledby="types-title">
+          <h2 id="types-title">Which commercial EVs can you buy in the UK?</h2>
+          <ul>
+            <li><strong>Small electric vans</strong>, under 2.5 tonnes, such as the Ford E-Transit Courier, Vauxhall Combo Electric and Renault Kangoo E-Tech: 186 to 213 miles of official range and a grant of up to £2,500. <a href="/small-electric-vans-compared/">Small vans compared</a></li>
+            <li><strong>Medium electric vans</strong>, such as the Ford E-Transit Custom, Volkswagen ID. Buzz Cargo, Kia PV5 and Vauxhall Vivaro Electric: 219 to 277 miles. <a href="/medium-electric-vans-compared/">Medium vans compared</a></li>
+            <li><strong>Large electric vans</strong>, such as the Renault Master E-Tech, Mercedes-Benz eSprinter and Ford E-Transit: up to 285 miles, and up to 4.25 tonnes on a car licence. <a href="/electric-vans-uk/#large">Large vans</a></li>
+            <li><strong>Electric cargo bikes</strong>, for last-mile deliveries in town and city centres: no licence needed, but they carry about 150&ndash;200kg. <a href="/cargo-bikes-for-business/">Cargo bikes for business</a></li>
+            <li><strong>Electric trucks and HGVs</strong>, over 3.5 tonnes, with grants of up to £81,000 for the heaviest. <a href="/electric-trucks-uk/">Electric trucks</a></li>
+          </ul>
+          <p>Two things to plan for: a loaded electric van in winter manages about 60&ndash;70% of its official range (<a href="/electric-vans-uk/#real-range">real-world range</a>), and charging at home or a depot is what makes it cheaper to run than diesel (<a href="/diesel-vs-electric-vans/#costs">running costs</a>).</p>
+        </section>
+      </div>
+    </section>
+
+    <section class="home-section">
+      <div class="wrap">
+        <div class="sale-card">
+          <div>
+            <h2>This website's domains are for sale</h2>
+            <p>CommercialEV.co.uk and CommercialEVs.co.uk, sold together as a pair.</p>
+          </div>
+          <a class="btn" href="/domain-for-sale/">Make an offer</a>
+        </div>
+      </div>
     </section>
   </main>
 
-  <footer class="footer">
-    <nav class="footer-links" aria-label="Site">
-      <a href="/about/">About</a>
-      <a href="/privacy/">Privacy</a>
-      <a href="/domain-for-sale/">Domain for sale</a>
-      <button type="button" class="cookie-settings" data-cookie-settings hidden>Cookie settings</button>
-    </nav>
-    <p class="footer-note">We aren't responsible for the content of <a href="/about/#external-links">external websites</a> linked from this site.</p>
+  <!-- partial:footer -->
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div class="footer-about">
+        <a class="brand" href="/"><svg class="brand-mark" viewBox="0 0 32 32" width="30" height="30" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="8" fill="currentColor"/><path d="M18 4 8 18h7l-2 10 11-15h-7z" fill="#06210f"/></svg><span class="brand-name">CommercialEVs<span class="tld">.co.uk</span></span></a>
+        <p>Plain, sourced guides to electric vans, trucks and charging for UK businesses. We're not paid by any manufacturer or dealer.</p>
+      </div>
+      <nav class="footer-col" aria-label="Choose a van">
+        <p class="footer-title">Choose a van</p>
+        <ul>
+          <li><a href="/electric-vans-uk/">Electric vans compared</a></li>
+          <li><a href="/small-electric-vans-compared/">Small vans compared</a></li>
+          <li><a href="/medium-electric-vans-compared/">Medium vans compared</a></li>
+          <li><a href="/cheapest-electric-vans-uk/">Cheapest electric vans</a></li>
+          <li><a href="/plug-in-hybrid-vans-uk/">Plug-in hybrid vans</a></li>
+          <li><a href="/cargo-bikes-for-business/">Cargo bikes for business</a></li>
+        </ul>
+      </nav>
+      <nav class="footer-col" aria-label="Costs, grants and rules">
+        <p class="footer-title">Costs, grants and rules</p>
+        <ul>
+          <li><a href="/charging-an-electric-van/">Charging an electric van</a></li>
+          <li><a href="/diesel-vs-electric-vans/">Diesel vs electric vans</a></li>
+          <li><a href="/clean-air-zones-vans/">Clean air zones and ULEZ</a></li>
+          <li><a href="/commercial-electric-vehicles-uk/">Grants, tax and rules</a></li>
+        </ul>
+      </nav>
+      <nav class="footer-col" aria-label="Trucks, batteries and fleets">
+        <p class="footer-title">Trucks, batteries and fleets</p>
+        <ul>
+          <li><a href="/electric-trucks-uk/">Electric trucks and HGVs</a></li>
+          <li><a href="/electric-van-batteries/">Electric van batteries</a></li>
+          <li><a href="/electric-van-fleets-uk/">Electric van fleets</a></li>
+        </ul>
+      </nav>
+      <nav class="footer-col" aria-label="This site">
+        <p class="footer-title">This site</p>
+        <ul>
+          <li><a href="/about/">About and how we check facts</a></li>
+          <li><a href="/privacy/">Privacy</a></li>
+          <li><a href="/domain-for-sale/">Domain for sale</a></li>
+          <li class="cookie-settings" hidden><button type="button" data-cookie-settings>Cookie settings</button></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="wrap footer-base">
+      <p>CommercialEV.co.uk &amp; CommercialEVs.co.uk are offered for sale as domain names only.</p>
+      <p>We aren't responsible for the content of <a href="/about/#external-links">external websites</a> linked from this site.</p>
+    </div>
   </footer>
+  <!-- /partial:footer -->
 </body>
 </html>

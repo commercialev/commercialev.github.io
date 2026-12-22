@@ -43,6 +43,7 @@ test('a valid offer is verified and emailed', async () => {
   assert.equal(s.sent[0].from, 'offers@commercialevs.co.uk');
   assert.equal(s.sent[0].to, 'owner@example.com');
   assert.match(s.sent[0].raw, /^Reply-To: <alex@example\.com>$/m);
+  assert.match(s.sent[0].raw, /^From: "CommercialEVs\.co\.uk offers" <offers@commercialevs\.co\.uk>$/m);
   const body = Buffer.from(s.sent[0].raw.split('\r\n\r\n')[1].replace(/\r\n/g, ''), 'base64').toString('utf8');
   assert.match(body, /Offer: +£12,500/);
   assert.match(body, /Interested\.\r?\nCall me\./);

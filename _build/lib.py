@@ -10,9 +10,11 @@ import json
 import os
 import re
 
+from icons import GUIDE_ICONS, icon
+
 ROOT = os.path.dirname(os.path.abspath(__file__))
 SITE = 'https://commercialevs.co.uk'
-CSS_VERSION = 9  # bump when css/site.css changes; build.py writes it into every page
+CSS_VERSION = 10  # bump when css/site.css changes; build.py writes it into every page
 
 NAV = [('/electric-vans-uk/', 'Vans'), ('/cheapest-electric-vans-uk/', 'Cheapest'),
        ('/charging-an-electric-van/', 'Charging'), ('/diesel-vs-electric-vans/', 'Diesel vs electric'),
@@ -109,8 +111,13 @@ def footer_html():
             '  </footer>')
 
 
+def guide_card(h, t, d, indent):
+    return (f'{indent}<a href="{h}"><span class="guide-icon">{icon(GUIDE_ICONS[h])}</span>'
+            f'<strong>{t}</strong><span class="guide-desc">{d}</span></a>')
+
+
 def guide_cards(indent='      '):
-    return '\n'.join(f'{indent}<a href="{h}"><strong>{t}</strong><span>{d}</span></a>' for h, t, d, _, _ in GUIDES)
+    return '\n'.join(guide_card(h, t, d, indent) for h, t, d, _, _ in GUIDES)
 
 
 def guides_html(kind):
@@ -118,7 +125,7 @@ def guides_html(kind):
         return f'      <nav class="guides" aria-label="Guides">\n{guide_cards("        ")}\n      </nav>'
     out = []
     for key, label in GROUPS:
-        cards = '\n'.join(f'            <a href="{h}"><strong>{t}</strong><span>{d}</span></a>' for h, t, d, _, g in GUIDES if g == key)
+        cards = '\n'.join(guide_card(h, t, d, '            ') for h, t, d, _, g in GUIDES if g == key)
         out.append(f'        <div class="guide-group">\n          <h3>{label}</h3>\n          <nav class="guides" aria-label="{label}">\n{cards}\n          </nav>\n        </div>')
     return '\n'.join(out)
 
@@ -157,6 +164,34 @@ def cite(body):
 def refs(keys):
     """Citation markers for a list of source keys, e.g. '[[a]] [[b]]'."""
     return ' '.join(f'[[{k}]]' for k in keys)
+
+
+def bar_chart(cid, title, sub, groups, note='', legend=None, scale=None):
+    """A ranked bar list (name, bar, figure per row) drawn in HTML, so it follows the
+    site's light/dark theme and reflows on phones. groups: [(heading or None,
+    [(name, value, label, muted)])]. Bars share one scale from zero; muted rows
+    are context (grey). legend: [(label, muted)] when rows mix the two."""
+    top = scale or max(v for _, rows in groups for _, v, _, _ in rows)
+    out = [f'    <figure class="barchart" id="{cid}" aria-labelledby="{cid}-title">',
+           f'      <figcaption><strong class="barchart-title" id="{cid}-title">{title}</strong>'
+           + (f'<span class="barchart-sub">{sub}</span>' if sub else '') + '</figcaption>']
+    if legend:
+        out.append('      <ul class="barchart-legend">' + ''.join(
+            f'<li><span class="swatch{" is-muted" if m else ""}" aria-hidden="true"></span>{t}</li>' for t, m in legend) + '</ul>')
+    for heading, rows in groups:
+        if heading:
+            out.append(f'      <p class="barchart-group">{heading}</p>')
+        out.append('      <ol class="bars">')
+        for name, value, label, muted in rows:
+            f = max(value / top, 0.004)
+            out.append(f'        <li><span class="bar-name">{name}</span><span class="bar-track">'
+                       f'<span class="bar{" is-muted" if muted else ""}" style="--f:{f:.3f}" aria-hidden="true"></span>'
+                       f'<span class="bar-value">{label}</span></span></li>')
+        out.append('      </ol>')
+    if note:
+        out.append(f'      <p class="barchart-note">{note}</p>')
+    out.append('    </figure>')
+    return '\n'.join(out)
 
 
 def page(slug, title, desc, og_desc, crumb, h1, published, modified, body, extra_graph=None):

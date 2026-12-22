@@ -60,7 +60,7 @@
   <script src="/js/consent.js?v=1" defer></script>
 
   <link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link href="/css/site.css?v=9" rel="stylesheet">
+  <link href="/css/site.css?v=10" rel="stylesheet">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -135,6 +135,21 @@
 
     <h2 id="yearly">How much does a clean air zone cost over a year?</h2>
     <p>For a van that has to pay, driving into the zone five days a week for a year (260 days): <a href="#s5">[5]</a></p>
+    <figure class="barchart" id="chart-zones" aria-labelledby="chart-zones-title">
+      <figcaption><strong class="barchart-title" id="chart-zones-title">What a clean air zone costs a van over a year</strong><span class="barchart-sub">A van that has to pay, driving in five days a week (260 days)</span></figcaption>
+      <ol class="bars">
+        <li><span class="bar-name">London Congestion Charge</span><span class="bar-track"><span class="bar" style="--f:1.000" aria-hidden="true"></span><span class="bar-value">£4,680</span></span></li>
+        <li><span class="bar-name">London ULEZ</span><span class="bar-track"><span class="bar" style="--f:0.694" aria-hidden="true"></span><span class="bar-value">£3,250</span></span></li>
+        <li><span class="bar-name">Newcastle and Gateshead</span><span class="bar-track"><span class="bar" style="--f:0.694" aria-hidden="true"></span><span class="bar-value">£3,250</span></span></li>
+        <li><span class="bar-name">Sheffield</span><span class="bar-track"><span class="bar" style="--f:0.556" aria-hidden="true"></span><span class="bar-value">£2,600</span></span></li>
+        <li><span class="bar-name">Bath</span><span class="bar-track"><span class="bar" style="--f:0.500" aria-hidden="true"></span><span class="bar-value">£2,340</span></span></li>
+        <li><span class="bar-name">Bradford</span><span class="bar-track"><span class="bar" style="--f:0.500" aria-hidden="true"></span><span class="bar-value">£2,340</span></span></li>
+        <li><span class="bar-name">Bristol</span><span class="bar-track"><span class="bar" style="--f:0.500" aria-hidden="true"></span><span class="bar-value">£2,340</span></span></li>
+        <li><span class="bar-name">Birmingham</span><span class="bar-track"><span class="bar" style="--f:0.444" aria-hidden="true"></span><span class="bar-value">£2,080</span></span></li>
+        <li><span class="bar-name">Oxford (Euro 6 diesel)</span><span class="bar-track"><span class="bar" style="--f:0.444" aria-hidden="true"></span><span class="bar-value">£2,080</span></span></li>
+      </ol>
+      <p class="barchart-note">Electric vans pay nothing in these zones except the London Congestion Charge: £2,340 a year with Auto Pay. Daily charges are in the table below.</p>
+    </figure>
     <div class="table-wrap"><table class="wide">
       <caption>Yearly cost of one zone, five days a week (260 days)</caption>
       <thead><tr><th>Zone</th><th>Daily charge, van that has to pay</th><th>Yearly</th><th>Electric van, yearly</th></tr></thead>

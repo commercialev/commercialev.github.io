@@ -62,7 +62,7 @@
 
   <!-- partial:assets -->
   <link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link href="/css/site.css?v=9" rel="stylesheet">
+  <link href="/css/site.css?v=10" rel="stylesheet">
   <!-- /partial:assets -->
 </head>
 <body>
@@ -126,6 +126,20 @@
 
     <h2 id="costs">Is an electric van cheaper to run than a diesel?</h2>
     <p>Yes, if you charge at home or at a depot. On rapid public chargers it costs about the same. UK diesel passed £2 a litre for the first time on 2 October 2026, when the RAC's average reached a record 200.01p, after conflict in the Middle East and the war in Ukraine disrupted diesel supplies. <a href="#s2">[2]</a> It fell 10p during November, to an average of 188.6p. <a href="#s23">[23]</a></p>
+    <!-- partial:chart-cost-per-mile -->
+    <figure class="barchart" id="chart-cost-per-mile" aria-labelledby="chart-cost-per-mile-title">
+      <figcaption><strong class="barchart-title" id="chart-cost-per-mile-title">Cost per mile: diesel vs electric van</strong><span class="barchart-sub">Ford Transit Custom diesel vs E-Transit Custom, pence per mile including VAT</span></figcaption>
+      <ul class="barchart-legend"><li><span class="swatch" aria-hidden="true"></span>Electric</li><li><span class="swatch is-muted" aria-hidden="true"></span>Diesel</li></ul>
+      <ol class="bars">
+        <li><span class="bar-name">Electric, public rapid charger</span><span class="bar-track"><span class="bar" style="--f:1.000" aria-hidden="true"></span><span class="bar-value">29p</span></span></li>
+        <li><span class="bar-name">Diesel</span><span class="bar-track"><span class="bar is-muted" style="--f:0.931" aria-hidden="true"></span><span class="bar-value">27p</span></span></li>
+        <li><span class="bar-name">Electric, public standard charger</span><span class="bar-track"><span class="bar" style="--f:0.655" aria-hidden="true"></span><span class="bar-value">19p</span></span></li>
+        <li><span class="bar-name">Electric, home, standard tariff</span><span class="bar-track"><span class="bar" style="--f:0.414" aria-hidden="true"></span><span class="bar-value">12p</span></span></li>
+        <li><span class="bar-name">Electric, home, off-peak EV tariff</span><span class="bar-track"><span class="bar" style="--f:0.103" aria-hidden="true"></span><span class="bar-value">2&ndash;3p</span></span></li>
+      </ol>
+      <p class="barchart-note">Prices, dates and sources are in the table below.</p>
+    </figure>
+    <!-- /partial:chart-cost-per-mile -->
     <div class="table-wrap"><table>
       <caption>Fuel and charging cost per mile, Ford Transit Custom diesel vs E-Transit Custom</caption>
       <thead><tr><th>Fuel</th><th>Price used (date)</th><th>Per mile</th><th>Per mile, ex-VAT</th></tr></thead>

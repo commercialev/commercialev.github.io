@@ -23,11 +23,29 @@ import lib  # noqa: E402
 PARTIAL_RE = re.compile(r'<!-- partial:([a-z-]+) -->\n(?:.*?\n)?([ ]*)<!-- /partial:\1 -->', re.S)
 
 
-def partials(path):
+def cost_per_mile_chart(text):
+    """Chart for /diesel-vs-electric-vans/#costs, drawn from that page's own cost table,
+    so the monthly price update changes both."""
+    table = re.search(r'<caption>Fuel and charging cost per mile.*?</tbody>', text, re.S).group(0)
+    rows = []
+    for name, per_mile in re.findall(r'<tr><td>([^<]+)</td><td>.*?</td><td>([^<]+)</td><td>[^<]+</td></tr>', table):
+        nums = [int(n) for n in re.findall(r'\d+', per_mile)]
+        label = per_mile.replace('p&ndash;', '&ndash;')
+        rows.append((name, max(nums), label, name.startswith('Diesel')))
+    rows.sort(key=lambda r: -r[1])
+    return lib.bar_chart('chart-cost-per-mile', 'Cost per mile: diesel vs electric van',
+                         'Ford Transit Custom diesel vs E-Transit Custom, pence per mile including VAT', [(None, rows)],
+                         'Prices, dates and sources are in the table below.', legend=[('Electric', False), ('Diesel', True)])
+
+
+def partials(path, text=''):
     """Shared parts for a hand-written page; path is relative to the site root."""
     current = '/' + path[:-len('index.html')] if path.endswith('index.html') else '/' + path
-    return {'theme': lib.THEME_COLOR, 'assets': lib.assets_html(), 'header': lib.header_html(current),
-            'footer': lib.footer_html(), 'guides-grouped': lib.guides_html('grouped'), 'guides-flat': lib.guides_html('flat')}
+    parts = {'theme': lib.THEME_COLOR, 'assets': lib.assets_html(), 'header': lib.header_html(current),
+             'footer': lib.footer_html(), 'guides-grouped': lib.guides_html('grouped'), 'guides-flat': lib.guides_html('flat')}
+    if '<!-- partial:chart-cost-per-mile -->' in text:
+        parts['chart-cost-per-mile'] = cost_per_mile_chart(text)
+    return parts
 
 
 def sync_partials(text, parts):
@@ -68,7 +86,7 @@ def main():
             continue
         text = open(path, encoding='utf-8').read()
         if '<!-- partial:' in text:
-            emit(check, path, path, sync_partials(text, partials(path)), stale)
+            emit(check, path, path, sync_partials(text, partials(path, text)), stale)
     if check:
         if stale:
             print('Out of date: ' + ', '.join(stale) + '. Run python3 _build/build.py')

@@ -33,3 +33,7 @@ ALLOWED_HOSTNAMES = "commercialevs.co.uk"
 [observability]
 enabled = true
 head_sampling_rate = 1
+
+# Keep only those lines: Cloudflare's automatic per-request logs can include headers.
+[observability.logs]
+invocation_logs = false

@@ -136,7 +136,7 @@ export function buildEmail(offer, env, meta = {}) {
   ];
   const body = b64(lines.join('\r\n')).replace(/.{1,76}/g, '$&\r\n');
   const headers = [
-    `From: CommercialEVs.co.uk offers <${env.OFFER_FROM}>`,
+    `From: "CommercialEVs.co.uk offers" <${env.OFFER_FROM}>`, // quoted: the dots aren't allowed unquoted
     `To: <${env.OFFER_TO}>`,
     `Reply-To: <${offer.email}>`,
     `Subject: ${encodeHeader(subject)}`,

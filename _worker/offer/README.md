@@ -13,7 +13,11 @@ still comes from GitHub Pages. For each offer it:
 5. checks the Cloudflare Turnstile token with Cloudflare (`action` must be `offer`, hostname must be `commercialevs.co.uk`)
 6. emails the offer through Cloudflare Email Routing, with the buyer as `Reply-To`
 
-Nothing is stored, and no personal details are written to logs.
+Nothing is stored. Each request writes one line to Workers Logs with its
+outcome only (for example `sent`, `invalid field`, or `robot check failed`
+with Turnstile's error codes), never names, email addresses, amounts or
+messages. Read them in the dashboard under Workers & Pages →
+commercialevs-offer → Logs.
 
 ## Set it up (once)
 

@@ -1,5 +1,5 @@
 """Clean air zones, ULEZ and low emission zones for vans. Both tables are built from data/zones.json."""
-from lib import page, refs
+from lib import bar_chart, page, refs
 
 META = {
     'slug': 'clean-air-zones-vans',
@@ -114,7 +114,22 @@ def yearly_table(z):
             '      <tbody>\n' + '\n'.join(rows) + '\n      </tbody>\n    </table></div>')
 
 
+SHORT = {'oxford': 'Oxford (Euro 6 diesel)', 'tyneside': 'Newcastle and Gateshead'}
+
+
+def yearly_chart(z):
+    days = z['days_per_year']
+    rows = []
+    for zone in sorted((zn for zn in z['zones'] if zn['daily']), key=lambda zn: -zn['daily']):
+        name = SHORT.get(zone['id'], zone['name'].replace(' Clean Air Zone', ''))
+        rows.append((name, zone['daily'] * days, money(zone['daily'] * days), False))
+    ev = next(zn for zn in z['zones'] if zn['id'] == 'london-cc')['ev_daily'] * days
+    return bar_chart('chart-zones', 'What a clean air zone costs a van over a year',
+                     f'A van that has to pay, driving in five days a week ({days} days)', [(None, rows)],
+                     f'Electric vans pay nothing in these zones except the London Congestion Charge: {money(ev)} a year with Auto Pay. Daily charges are in the table below.')
+
+
 def build(data):
     z = data['zones']
-    body = BODY.replace('{{zones_table}}', zones_table(z)).replace('{{yearly_table}}', yearly_table(z))
+    body = BODY.replace('{{zones_table}}', zones_table(z)).replace('{{yearly_table}}', yearly_chart(z) + '\n' + yearly_table(z))
     return META['slug'], page(**META, body=body)

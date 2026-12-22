@@ -1,5 +1,5 @@
 """Electric vans compared. The three model tables are built from data/vans.json."""
-from lib import page, refs
+from lib import bar_chart, page, refs
 
 META = {
     'slug': 'electric-vans-uk',
@@ -56,6 +56,7 @@ BODY = r'''    <p class="meta">Updated 14 December 2026. Every figure links to i
 
     <h2 id="longest-range">Which electric van has the longest range?</h2>
     <p>The Renault Master E-Tech, at up to 285 miles on the official test, followed by the Volkswagen ID. Buzz Cargo (277 miles) and the Mercedes-Benz eSprinter (277 miles). The longest-range medium vans are the ID. Buzz Cargo and the Kia PV5 Cargo (258 miles). [[idb_spec]] [[pv5_spec]] [[fw_master]] [[fn_esprinter]]</p>
+{{range_chart}}
     <p>The table ranks every van here by its official range, next to what a fully loaded van is likely to manage in a British winter: 60&ndash;70% of the official figure, based on fleet tests. [[winter_range]]</p>
 {{range_table}}
 
@@ -124,8 +125,19 @@ def range_table(data):
             '      <tbody>\n' + '\n'.join(rows) + '\n      </tbody>\n    </table></div>')
 
 
+def range_chart(data):
+    groups = []
+    for size in ('small', 'medium', 'large'):
+        vans = sorted((v for v in data['vans'] if v['size'] == size), key=lambda v: -v['range_miles'])
+        rows = [(v.get('compare_name') or v['name'].split(' / ')[0], v['range_miles'], f"{v['range_miles']} miles", False) for v in vans]
+        groups.append((f'{size.capitalize()} vans', rows))
+    return bar_chart('chart-range', 'Official range of electric vans on sale in the UK',
+                     'Miles on a full charge (WLTP), longest-range version of each van', groups,
+                     'A loaded van in winter manages about 60&ndash;70% of these figures. Each figure is sourced in the table below.')
+
+
 def build(data):
-    body = BODY.replace('{{price_table}}', price_table(data)).replace('{{range_table}}', range_table(data))
+    body = BODY.replace('{{price_table}}', price_table(data)).replace('{{range_table}}', range_table(data)).replace('{{range_chart}}', range_chart(data))
     for size in CAPTIONS:
         body = body.replace('{{vans_table:%s}}' % size, vans_table(data, size))
     return META['slug'], page(**META, body=body)

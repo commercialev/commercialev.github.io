@@ -1,5 +1,5 @@
 """The cheapest new electric vans in the UK, ranked by price after the van grant. Prices for each van must match data/vans.json."""
-from lib import page, refs
+from lib import bar_chart, page, refs
 
 META = {
     'slug': 'cheapest-electric-vans-uk',
@@ -59,6 +59,7 @@ BODY = r'''    <p class="meta">Updated 14 December 2026. Prices checked on 14 De
 
     <h2 id="cheapest">What is the cheapest electric van in the UK?</h2>
     <p>The Kia PV5 Cargo, at £22,645 excluding VAT after the £5,000 grant. [[pv5_price]] Here are the six cheapest new electric vans we found, cheapest first.</p>
+{{price_chart}}
     <p class="swipe-hint" aria-hidden="true">Scroll the table sideways to see every column.</p>
 {{cheapest_table}}
     <p class="note">* Our sum: the maker's price before the grant, less the grant for that size of van. Ford shows the £2,500 grant against the E-Transit Courier, and Renault the £2,500 grant against the Kangoo E-Tech. [[courier_price]] [[kangoo_price]] The Farizon V7E is on the government's list of vans that qualify and weighs 3,150kg fully loaded, which puts it in the £5,000 band. [[grant_list]] [[v7e_gvw]] [[grant]] Our source quotes the Combo Electric only after the grant. Its twin, the Citro&euml;n &euml;-Berlingo, is from £27,405 after the grant. [[ae_evans]]</p>
@@ -135,6 +136,14 @@ def tonne_table(data):
             '      <tbody>\n' + '\n'.join(rows) + '\n      </tbody>\n    </table></div>')
 
 
+def price_chart(data):
+    vans = {v['id']: v for v in data['vans']}
+    rows = [(name, vans[vid]['price_from'], after.replace('about ', ''), False) for vid, name, _, after, *_ in CHEAPEST]
+    return bar_chart('chart-cheapest', 'The cheapest new electric vans, after the grant',
+                     'Price from, excluding VAT, cheapest first', [(None, rows)],
+                     '* Our sum: the price before the grant, less the grant for that size of van. Each price is sourced in the table below.')
+
+
 def build(data):
-    body = BODY.replace('{{cheapest_table}}', cheapest_table(data)).replace('{{tonne_table}}', tonne_table(data))
+    body = BODY.replace('{{price_chart}}', price_chart(data)).replace('{{cheapest_table}}', cheapest_table(data)).replace('{{tonne_table}}', tonne_table(data))
     return META['slug'], page(**META, body=body)

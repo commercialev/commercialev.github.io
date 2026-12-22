@@ -45,11 +45,18 @@ python3 _build/check.py          # check every page (links, citations, sitemap, 
   run `build.py`. Generated pages get them from `page()`. Hand-written pages
   get them between `<!-- partial:NAME -->` and `<!-- /partial:NAME -->`
   markers (`theme`, `assets`, `header`, `footer`, `guides-grouped`,
-  `guides-flat`): never edit inside a marker, because `build.py` overwrites it
+  `guides-flat`, `chart-cost-per-mile`): never edit inside a marker, because `build.py` overwrites it
   and `check.py` fails until the page matches.
 - **New guide:** add it to `GUIDES` in `lib.py` (it then appears in the
-  homepage, domain for sale and 404 cards and the footer) and, if it needs a
-  top-level link, to `NAV`.
+  homepage, domain for sale and 404 cards and the footer), give it an icon in
+  `GUIDE_ICONS` in `icons.py` and, if it needs a top-level link, add it to `NAV`.
+- **Charts:** `lib.bar_chart()` draws a ranked bar list in HTML, so it
+  follows the light or dark theme and its figures stay readable as text. The
+  range, cheapest-van and clean-air-zone charts are built from `data/*.json`
+  with the tables beside them. The cost-per-mile chart on
+  `/diesel-vs-electric-vans/` sits between `chart-cost-per-mile` partial
+  markers and is drawn from that page's own cost table, so updating the table
+  and running `build.py` updates the chart.
 - **New page:** add a page or its URL to `sitemap.xml`; `check.py` flags any
   indexable page missing from it.
 
@@ -96,6 +103,11 @@ so pages make no requests to a font service. `css/site.css` is light by
 default and switches to dark with the visitor's system setting. Colours are
 CSS variables at the top of the file; text colours meet WCAG AA contrast in
 both themes, so check new ones before using them.
+
+Guide-card icons are from [Lucide](https://lucide.dev) (ISC licence,
+`img/lucide-LICENSE.txt`). `icons.py` holds only the shapes used; to add one,
+copy its `<path>`/`<circle>` elements from the `lucide-static` npm package
+into `SHAPES`. The About page's Credits section names the icon set and font.
 
 ## Offer form
 

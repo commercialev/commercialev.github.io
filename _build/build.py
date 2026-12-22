@@ -18,6 +18,7 @@ SITE_ROOT = os.path.dirname(ROOT)
 sys.path.insert(0, ROOT)
 
 import lib  # noqa: E402
+import photos  # noqa: E402
 
 
 PARTIAL_RE = re.compile(r'<!-- partial:([a-z-]+) -->\n(?:.*?\n)?([ ]*)<!-- /partial:\1 -->', re.S)
@@ -45,6 +46,8 @@ def partials(path, text=''):
              'footer': lib.footer_html(), 'guides-grouped': lib.guides_html('grouped'), 'guides-flat': lib.guides_html('flat')}
     if '<!-- partial:chart-cost-per-mile -->' in text:
         parts['chart-cost-per-mile'] = cost_per_mile_chart(text)
+    for key in re.findall(r'<!-- partial:photo-([a-z-]+) -->', text):
+        parts['photo-' + key] = photos.figure(key)
     return parts
 
 

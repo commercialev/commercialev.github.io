@@ -13,6 +13,7 @@ META = {
 }
 
 BODY = r'''    <p class="meta">Updated 14 December 2026. Every figure links to its source. Specifications vary by version, so check the exact van with the dealer. <a href="/about/">How we check facts</a>.</p>
+    {{photo:electric-vans}}
 
     <section class="summary" aria-label="Quick answer">
       <h2>Quick answer</h2>

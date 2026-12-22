@@ -13,6 +13,7 @@ META = {
 }
 
 BODY = r'''    <p class="meta">Updated 14 December 2026. Every figure links to its source. Prices and funding change often, so check them before you buy. We're not paid by any manufacturer or dealer. <a href="/about/">How we check facts</a>.</p>
+    {{photo:cargo-bikes}}
     <p>An electric cargo bike is a pedal bike with a small motor and a box or platform for goods. In UK cities, parcel carriers and local businesses use them for last-mile delivery: the final leg from a depot or hub to the customer's door. They cost less to buy and run than a van, need no driving licence and can use cycle lanes, but they carry far less.</p>
 
     <section class="summary" aria-label="Quick answer">

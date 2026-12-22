@@ -13,6 +13,7 @@ META = {
 }
 
 BODY = r'''    <p class="meta">Updated 7 November 2026. Charges come from TfL, council websites and trade press, each linked below. Councils can change charges and boundaries, so check the council's own page before you travel. <a href="/about/">How we check facts</a>.</p>
+    {{photo:zones}}
     <p>Which UK zones charge vans, how much they cost a day and over a year, and why an electric van avoids almost all of them.</p>
 
     <section class="summary" aria-label="Quick answer">

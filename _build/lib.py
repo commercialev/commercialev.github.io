@@ -10,11 +10,12 @@ import json
 import os
 import re
 
+import photos
 from icons import GUIDE_ICONS, icon
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 SITE = 'https://commercialevs.co.uk'
-CSS_VERSION = 10  # bump when css/site.css changes; build.py writes it into every page
+CSS_VERSION = 11  # bump when css/site.css changes; build.py writes it into every page
 
 NAV = [('/electric-vans-uk/', 'Vans'), ('/cheapest-electric-vans-uk/', 'Cheapest'),
        ('/charging-an-electric-van/', 'Charging'), ('/diesel-vs-electric-vans/', 'Diesel vs electric'),
@@ -196,7 +197,10 @@ def bar_chart(cid, title, sub, groups, note='', legend=None, scale=None):
 
 def page(slug, title, desc, og_desc, crumb, h1, published, modified, body, extra_graph=None):
     url = f'{SITE}/{slug}/'
+    body = re.sub(r' *\{\{photo:([a-z-]+)\}\}', lambda m: photos.figure(m.group(1)), body)
     body, lis = cite(body)
+    og = photos.OG[slug]
+    og_url, og_alt = f'{SITE}/img/photos/{og}-og.jpg', html.escape(photos.PHOTOS[og]['alt'])
     jt = title.replace('"', '\\"')
     jd = desc.replace('"', '\\"')
     extra = ''
@@ -219,10 +223,10 @@ def page(slug, title, desc, og_desc, crumb, h1, published, modified, body, extra
   <meta property="og:title" content="{html.escape(title)}">
   <meta property="og:description" content="{html.escape(og_desc)}">
   <meta property="og:url" content="{url}">
-  <meta property="og:image" content="{SITE}/img/og-guides.png">
+  <meta property="og:image" content="{og_url}">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="CommercialEVs.co.uk – UK electric van guides">
+  <meta property="og:image:alt" content="{og_alt}">
   <meta property="og:locale" content="en_GB">
   <meta name="twitter:card" content="summary_large_image">
 
@@ -242,7 +246,7 @@ def page(slug, title, desc, og_desc, crumb, h1, published, modified, body, extra
         "datePublished": "{published}",
         "dateModified": "{modified}",
         "inLanguage": "en-GB",
-        "image": "{SITE}/img/og-guides.png",
+        "image": "{og_url}",
         "mainEntityOfPage": "{url}",
         "author": {{ "@type": "Organization", "@id": "{SITE}/#organization", "name": "CommercialEVs.co.uk", "url": "{SITE}/", "logo": "{SITE}/img/logo.png" }},
         "publisher": {{ "@type": "Organization", "@id": "{SITE}/#organization", "name": "CommercialEVs.co.uk", "url": "{SITE}/", "logo": "{SITE}/img/logo.png" }},

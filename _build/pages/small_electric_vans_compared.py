@@ -13,6 +13,7 @@ META = {
 }
 
 BODY = r'''    <p class="meta">Updated 14 December 2026. Figures are manufacturers' and reviewers' published specifications, each linked to its source. Specs and prices vary by version and change often, so check the exact van before you buy. We're not paid by any manufacturer or dealer. <a href="/about/">How we check facts</a>.</p>
+    {{photo:small-vans}}
     <p>Three families of small electric van are on sale in the UK: the Ford E-Transit Courier, the Vauxhall Combo Electric and its twins, and the Renault Kangoo E-Tech and its twins. We've also included the Kia PV5 Cargo. It's bigger than all three, but What Car? ranks it as the best small electric van of 2026. [[whatcar_small]]</p>
 
     <section class="summary" aria-label="Quick answer">

@@ -5,7 +5,7 @@
 
 Checks: JSON-LD parses; internal links, anchors and assets exist; citations
 match the sources list and are numbered in order; tables are wrapped; every
-page uses the current stylesheet version and the same navigation; every
+photo shows its credit; every page uses the current stylesheet version and the same navigation; every
 indexable page is in sitemap.xml; titles are 60 characters or fewer; generated
 pages match a fresh build.
 """
@@ -21,6 +21,7 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 SITE_ROOT = os.path.dirname(ROOT)
 sys.path.insert(0, ROOT)
 import lib  # noqa: E402
+import photos  # noqa: E402
 
 os.chdir(SITE_ROOT)
 pages = ['index.html', '404.html'] + sorted(p for p in glob.glob('*/index.html') if not p.startswith('_'))
@@ -45,7 +46,10 @@ for p in pages:
             json.loads(block)
         except ValueError as e:
             problems.append(f'{p}: JSON-LD does not parse ({e})')
-    for ref in re.findall(r'(?:href|src|srcset)="([^"]+)"', s):
+    refs = re.findall(r'(?:href|src)="([^"]+)"', s)
+    refs += [part.split()[0] for srcset in re.findall(r'srcset="([^"]+)"', s) for part in srcset.split(',')]
+    refs += [u[len(lib.SITE):] for u in re.findall(r'<meta property="og:image" content="([^"]+)"', s)]
+    for ref in refs:
         if ref.startswith('#'):
             if ref[1:] not in ids[p]:
                 problems.append(f'{p}: missing anchor {ref}')
@@ -63,6 +67,12 @@ for p in pages:
         problems.append(f'{p}: sources not numbered 1..n')
     if s.count('<table') != s.count('<div class="table-wrap"><table'):
         problems.append(f'{p}: table without table-wrap')
+    for fig in re.findall(r'<figure class="photo">.*?</figure>', s, re.S):
+        pid = re.sub(r'-(?:lead|tall|card)-\d+$', '', re.search(r'/img/photos/([^."]+)\.webp', fig).group(1))
+        if photos.credit(pid) not in fig:
+            problems.append(f'{p}: photo {pid} has no credit')
+    if s.count('/img/photos/') and len(re.findall(r'<img[^>]+/img/photos/', s)) != s.count('<figure class="photo">'):
+        problems.append(f'{p}: photo outside a credited figure')
     if f'/css/site.css?v={lib.CSS_VERSION}"' not in s:
         problems.append(f'{p}: stylesheet version is not v={lib.CSS_VERSION}')
     nav = re.search(r'<nav class="site-nav".*?</nav>', s, re.S)

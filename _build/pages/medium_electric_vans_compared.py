@@ -13,6 +13,7 @@ META = {
 }
 
 BODY = r'''    <p class="meta">Updated 14 December 2026. Figures are manufacturers' and reviewers' published specifications, each linked to its source. Specs and prices vary by version and change often, so check the exact van before you buy. We're not paid by any manufacturer or dealer. <a href="/about/">How we check facts</a>.</p>
+    {{photo:medium-vans}}
     <p>The Ford E-Transit Custom, Volkswagen ID. Buzz Cargo, Kia PV5 Cargo and Vauxhall Vivaro Electric are the medium electric vans UK businesses most often weigh up. Here's how they compare on range, payload, load space, charging, towing and price.</p>
 
     <section class="summary" aria-label="Quick answer">

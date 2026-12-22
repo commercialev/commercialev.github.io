@@ -13,6 +13,7 @@ META = {
 }
 
 BODY = r'''    <p class="meta">Updated 14 December 2026. Figures are manufacturers' and reviewers' published specifications, each linked to its source. Specs and prices vary by version and change often, so check the exact van before you buy. We're not paid by any manufacturer or dealer. <a href="/about/">How we check facts</a>.</p>
+    {{photo:hybrid}}
     <p>A plug-in hybrid van has a battery you charge from a plug and a petrol engine. It runs on electricity for short trips and on petrol when the battery is empty. The main models on sale in the UK are two small vans, the Volkswagen Caddy Cargo eHybrid and the Ford Transit Connect PHEV, and two medium vans, the Volkswagen Transporter eHybrid and the Ford Transit Custom PHEV. The Transporter is built on the Transit Custom and uses the same hybrid system. [[transporter_ford]]</p>
 
     <section class="summary" aria-label="Quick answer">

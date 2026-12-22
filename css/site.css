@@ -219,7 +219,8 @@ p, li { text-wrap: pretty; }
 .hub-meta { margin: 0; }
 @media (min-width: 960px) {
   .hero { padding: 72px 0 64px; }
-  .hero-grid { grid-template-columns: 1.15fr 1fr; gap: 56px; }
+  .hero-grid { grid-template-columns: 1.15fr 1fr; gap: 44px 56px; }
+  .hero-grid .stats { grid-column: 1 / -1; grid-template-columns: repeat(4, 1fr); }
 }
 
 .stats { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
@@ -565,6 +566,24 @@ p, li { text-wrap: pretty; }
 .doc figure.chart img { display: block; width: 100%; height: auto; border-radius: var(--radius); border: 1px solid var(--line); }
 .doc figure.chart figcaption { margin-top: 10px; font-size: .88rem; color: var(--soft); }
 @media (max-width: 640px) { .doc figure.chart img { max-width: 440px; margin: 0 auto; } }
+
+/* Photos (_build/photos.py). Every photo carries its author and licence */
+.photo { margin: 0; }
+.photo img { display: block; width: 100%; height: auto; border-radius: var(--radius); background: var(--surface-2); }
+.photo figcaption { margin-top: 8px; font-size: .86rem; line-height: 1.45; color: var(--text); }
+.photo-credit { color: var(--soft); font-size: .78rem; }
+.photo-credit a { color: inherit; text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 2px; }
+.photo-credit a:hover { color: var(--brand); }
+.doc > .photo, .doc > .photo-grid { margin: 20px 0 26px; }
+.photo-grid { display: grid; gap: 18px 14px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.photo-grid-3 { grid-template-columns: minmax(0, 1fr); }
+.photo-grid .photo-credit { display: block; margin-top: 2px; }
+@media (min-width: 560px) { .photo-grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 559px) {
+  .photo-grid-3 { gap: 12px; }
+  .photo-grid-3 .photo { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 14px; align-items: center; }
+  .photo-grid-3 .photo figcaption { margin: 0; }
+}
 
 /* Bar charts (lib.bar_chart): name, bar and figure on each row */
 :root { --bar: #0f7a3d; --bar-muted: #b4c0ba; }

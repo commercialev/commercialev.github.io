@@ -32,6 +32,7 @@ TONNE = [
 ]
 
 BODY = r'''    <p class="meta">Updated 14 December 2026. Prices checked on 14 December 2026 and linked to their sources. Prices change often and dealers discount, so treat these as starting points and get quotes. We're not paid by any manufacturer or dealer. <a href="/about/">How we check facts</a>.</p>
+    {{photo:cheapest}}
     <p>New electric vans in the UK start at about £22,600 excluding VAT once the government's van grant is taken off. Manufacturers quote prices in different ways, some before the grant and some after, so we've put each van on both bases where we could and ranked them by what you pay after the grant.</p>
 
     <section class="summary" aria-label="Quick answer">

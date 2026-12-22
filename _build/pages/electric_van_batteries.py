@@ -13,6 +13,7 @@ META = {
 }
 
 BODY = r'''    <p class="meta">Updated 10 October 2026. Every figure links to its source. Van makers can change battery suppliers between model years, and many don't publish them. <a href="/about/">How we check facts</a>.</p>
+    {{photo:batteries}}
     <p>Which companies make the batteries in the electric vans and trucks sold in the UK, the difference between the two main battery types, what batteries cost, and the trade rules that could affect van prices from 2027.</p>
 
     <section class="summary" aria-label="Quick answer">

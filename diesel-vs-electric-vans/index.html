@@ -38,7 +38,7 @@
         "headline": "Diesel vs Electric Vans UK 2026: Running Costs, ULEZ & Tax",
         "description": "Diesel or electric van? UK cost per mile with diesel near £2 a litre, the 2035 rule for new diesel vans, ULEZ and Clean Air Zone charges, and tax.",
         "datePublished": "2026-10-05",
-        "dateModified": "2026-12-14",
+        "dateModified": "2026-12-27",
         "inLanguage": "en-GB",
         "image": "https://commercialevs.co.uk/img/photos/ford-transit-custom-diesel-og.jpg",
         "mainEntityOfPage": "https://commercialevs.co.uk/diesel-vs-electric-vans/",
@@ -62,7 +62,7 @@
 
   <!-- partial:assets -->
   <link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link href="/css/site.css?v=11" rel="stylesheet">
+  <link href="/css/site.css?v=13" rel="stylesheet">
   <!-- /partial:assets -->
 </head>
 <body>
@@ -90,7 +90,7 @@
     <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Commercial EVs</a> / Diesel vs electric vans</nav>
 
     <h1>Diesel vs electric vans: running costs and the 2035 rule</h1>
-    <p class="meta">Updated 14 December 2026. Every figure links to its source. Fuel and electricity prices move quickly, so check them before you decide. <a href="/about/">How we check facts</a>.</p>
+    <p class="meta">Updated 27 December 2026. Every figure links to its source. Fuel and electricity prices move quickly, so check them before you decide. <a href="/about/">How we check facts</a>.</p>
     <!-- partial:photo-diesel -->
     <div class="photo-grid photo-grid-2">
       <figure class="photo"><img src="/img/photos/ford-transit-custom-diesel-card-360.webp" srcset="/img/photos/ford-transit-custom-diesel-card-360.webp 360w, /img/photos/ford-transit-custom-diesel-card-720.webp 720w" sizes="(min-width: 804px) 370px, calc(50vw - 26px)" width="720" height="450" alt="Red diesel Ford Transit Custom van in a car park" fetchpriority="high"><figcaption><strong>Diesel:</strong> Ford Transit Custom. <span class="photo-credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:2024_Ford_Transit_Custom_Limited_TDCi_-_1996cc_2.0_%28136PS%29_Diesel_-_Artisan_Red_-_08-2024%2C_Front.jpg" target="_blank" rel="noopener">Harvey Bold</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="license noopener">CC0</a>, cropped</span></figcaption></figure>
@@ -113,6 +113,7 @@
       <ol>
         <li><a href="#ban">Are diesel vans banned from 2030?</a></li>
         <li><a href="#costs">Is an electric van cheaper to run?</a></li>
+        <li><a href="#calculator">Running cost calculator</a></li>
         <li><a href="#zones">Where do diesel vans pay to drive?</a></li>
         <li><a href="#tax">Tax and grants</a></li>
         <li><a href="#hybrid">What about plug-in hybrid vans?</a></li>
@@ -157,12 +158,41 @@
         <tr><td>Electric, public rapid charger</td><td>80p a kWh (July 2026) <a href="#s6">[6]</a></td><td>29p</td><td>24p</td></tr>
       </tbody>
     </table></div>
-    <p class="note">Uses official figures for comparable vans: 31.4 mpg for the Ford Transit Custom 2.0 EcoBlue diesel <a href="#s7">[7]</a> and 2.8 miles per kWh for the most efficient Ford E-Transit Custom <a href="#s8">[8]</a>. Real-world figures are usually lower for both. VAT-registered businesses can normally reclaim the 20% VAT on diesel and public charging, so the ex-VAT column is closer to what they pay. The home standard rate is the household price cap for 1 January to 31 March 2027; from October to December 2026 it was 26.32p a kWh, or 9p a mile <a href="#s3">[3]</a>. Household electricity in Great Britain has no VAT from 1 October 2026, and the government has announced this will continue until 30 June 2027, so the home rows are the same in both columns <a href="#s4">[4]</a>. Business electricity tariffs vary. To use your own figures: diesel pence per mile = price per litre &times; 4.546 &divide; mpg; electric pence per mile = price per kWh &divide; miles per kWh.</p>
+    <p class="note">Uses official figures for comparable vans: 31.4 mpg for the Ford Transit Custom 2.0 EcoBlue diesel <a href="#s7">[7]</a> and 2.8 miles per kWh for the most efficient Ford E-Transit Custom <a href="#s8">[8]</a>. Real-world figures are usually lower for both. VAT-registered businesses can normally reclaim the 20% VAT on diesel and public charging, so the ex-VAT column is closer to what they pay. The home standard rate is the household price cap for 1 January to 31 March 2027; from October to December 2026 it was 26.32p a kWh, or 9p a mile <a href="#s3">[3]</a>. Household electricity in Great Britain has no VAT from 1 October 2026, and the government has announced this will continue until 30 June 2027, so the home rows are the same in both columns <a href="#s4">[4]</a>. Business electricity tariffs vary. To use your own figures, try the <a href="#calculator">calculator</a>.</p>
     <ul>
       <li><strong>Over 10,000 miles,</strong> that's about £2,730 of diesel against about £1,170 charged at home on a standard tariff.</li>
       <li><strong>Diesel isn't always this expensive.</strong> At 150p a litre it would be about 22p a mile (18p ex-VAT), which is cheaper than rapid charging.</li>
       <li><strong>So the savings come from overnight charging.</strong> A van that mostly uses rapid public chargers saves little or nothing on fuel.</li>
     </ul>
+
+    <h2 id="calculator">Diesel vs electric van running cost calculator</h2>
+    <p>Put in your own mileage, prices and vans. It starts with the figures from the table above, which include VAT; if you reclaim VAT, enter ex-VAT prices instead. It covers fuel and charging only, not the price of the van, tax, insurance or servicing, and nothing you enter leaves your browser.</p>
+    <!-- partial:cost-calculator -->
+    <section class="calculator" id="cost-calculator" aria-label="Running cost calculator" hidden>
+      <form id="cost-form" novalidate>
+        <div class="form-grid">
+          <div class="field"><label for="cost-miles">Miles a year</label><input id="cost-miles" name="miles" type="text" inputmode="numeric" autocomplete="off" value="10000" data-min="1" data-max="200000"></div>
+          <div class="field"><label for="cost-share">Charging done at home or depot, %</label><input id="cost-share" name="share" type="text" inputmode="numeric" autocomplete="off" value="100" data-min="0" data-max="100"></div>
+          <div class="field"><label for="cost-diesel">Diesel price, pence a litre</label><input id="cost-diesel" name="diesel" type="text" inputmode="decimal" autocomplete="off" value="188.6" data-min="1" data-max="1000"></div>
+          <div class="field"><label for="cost-mpg">Diesel van, miles per gallon</label><input id="cost-mpg" name="mpg" type="text" inputmode="decimal" autocomplete="off" value="31.4" data-min="1" data-max="200"></div>
+          <div class="field"><label for="cost-home">Home or depot electricity, pence a kWh</label><input id="cost-home" name="home" type="text" inputmode="decimal" autocomplete="off" value="32.69" data-min="0" data-max="500"></div>
+          <div class="field"><label for="cost-rapid">Public charging, pence a kWh</label><input id="cost-rapid" name="rapid" type="text" inputmode="decimal" autocomplete="off" value="80" data-min="0" data-max="500"></div>
+          <div class="field"><label for="cost-efficiency">Electric van, miles per kWh</label><input id="cost-efficiency" name="efficiency" type="text" inputmode="decimal" autocomplete="off" value="2.8" data-min="0.5" data-max="10"></div>
+        </div>
+        <p class="calc-actions"><button type="reset" class="calc-reset">Reset to our figures</button></p>
+      </form>
+      <p id="cost-error" class="form-status is-error" role="alert" hidden>Check the boxes outlined in orange: each needs a number, and most must be above zero.</p>
+      <div id="cost-result" class="calc-result" role="status">
+        <p class="calc-verdict" id="cost-out-verdict"></p>
+        <dl>
+          <div><dt>Diesel, a year</dt><dd><strong id="cost-out-diesel"></strong> <span id="cost-out-diesel-mile"></span></dd></div>
+          <div><dt>Electric, a year</dt><dd><strong id="cost-out-electric"></strong> <span id="cost-out-electric-mile"></span></dd></div>
+        </dl>
+      </div>
+    </section>
+    <script src="/js/cost-calculator.js?v=1" defer></script>
+    <!-- /partial:cost-calculator -->
+    <noscript><p>The calculator needs JavaScript. To work it out by hand: diesel pence per mile = price per litre &times; 4.546 &divide; mpg; electric pence per mile = price per kWh &divide; miles per kWh.</p></noscript>
 
     <h2 id="zones">Where do diesel vans pay to drive?</h2>
     <ul>

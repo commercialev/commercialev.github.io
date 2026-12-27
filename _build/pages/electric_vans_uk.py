@@ -9,10 +9,10 @@ META = {
     'crumb': 'Electric vans compared',
     'h1': 'Electric vans in the UK: range, payload and price compared',
     'published': '2026-10-05',
-    'modified': '2026-12-14',
+    'modified': '2026-12-27',
 }
 
-BODY = r'''    <p class="meta">Updated 14 December 2026. Every figure links to its source. Specifications vary by version, so check the exact van with the dealer. <a href="/about/">How we check facts</a>.</p>
+BODY = r'''    <p class="meta">Updated 27 December 2026. Every figure links to its source. Specifications vary by version, so check the exact van with the dealer. <a href="/about/">How we check facts</a>.</p>
     {{photo:electric-vans}}
 
     <section class="summary" aria-label="Quick answer">
@@ -20,7 +20,7 @@ BODY = r'''    <p class="meta">Updated 14 December 2026. Every figure links to i
       <ul>
         <li><strong>Longest range:</strong> Renault Master E-Tech, up to 285 miles (official figure). [[fw_master]]</li>
         <li><strong>Most payload:</strong> Renault Master E-Tech, up to 1,625kg; Ford E-Transit van, up to 1,460kg. [[fw_master]] [[fn_etransit]]</li>
-        <li><strong>Lowest price after the grant:</strong> Kia PV5 Cargo, from £22,645 plus VAT. [[pv5_price]]</li>
+        <li><strong>Lowest price after the grant:</strong> Maxus eDeliver 3, at £18,495 plus VAT. [[maxus_ed3]]</li>
         <li><strong>Battery warranty:</strong> usually 8 years or 100,000 miles. [[warranty]]</li>
         <li><strong>Real-world range:</strong> plan on 60&ndash;70% of the official figure for a loaded van in winter. [[winter_range]]</li>
       </ul>
@@ -44,12 +44,12 @@ BODY = r'''    <p class="meta">Updated 14 December 2026. Every figure links to i
 
     <h2 id="small">Small electric vans</h2>
 {{vans_table:small}}
-    <p>Head to head: <a href="/small-electric-vans-compared/">small electric vans compared</a> sets the E-Transit Courier, Combo Electric and Kangoo E-Tech against the Kia PV5 on range, payload, load space, charging, towing and price.</p>
+    <p>Head to head: <a href="/small-electric-vans-compared/">small electric vans compared</a> sets the E-Transit Courier, Combo Electric, Kangoo E-Tech and Maxus eDeliver 3 against the Kia PV5 on range, payload, load space, charging, towing and price.</p>
 
     <h2 id="medium">Medium electric vans</h2>
 {{vans_table:medium}}
     <p>Head to head: <a href="/medium-electric-vans-compared/">E-Transit Custom vs ID. Buzz Cargo vs Kia PV5 vs Vivaro Electric</a> compares range, payload, load space, charging, towing and price.</p>
-    <p>Also in this size: the Mercedes-Benz eVito, and the new Renault Trafic E-Tech, on sale in early 2027. [[renault_2027]] <a href="/diesel-vs-electric-vans/">See running costs</a> for a medium diesel vs electric comparison.</p>
+    <p>Also in this size, but not in our tables yet: the Volkswagen e-Transporter, the Mercedes-Benz eVito, the Maxus eDeliver 5 and 7, and the new Renault Trafic E-Tech, on sale in early 2027. [[renault_2027]] <a href="/diesel-vs-electric-vans/">See running costs</a> for a medium diesel vs electric comparison.</p>
 
     <h2 id="large">Large electric vans</h2>
 {{vans_table:large}}
@@ -65,7 +65,7 @@ BODY = r'''    <p class="meta">Updated 14 December 2026. Every figure links to i
     <p>Among panel vans, the Renault Master E-Tech (up to 1,625kg), the Vauxhall Movano Electric and its twins in 4.25-tonne form (up to 1,480kg) and the Ford E-Transit (up to 1,460kg). The heaviest-payload medium van is the Vauxhall Vivaro Electric and its twins (up to 1,226kg), followed by the Ford E-Transit Custom (up to 1,088kg). [[fw_master]] [[fn_etransit]] [[hj_movano]] [[viv_spec]] [[etc_range]]</p>
 
     <h2 id="price">How much does an electric van cost in the UK?</h2>
-    <p>From about £22,645 excluding VAT after the grant, for the Kia PV5 Cargo. Makers quote prices differently, some before the grant and some after, so the table says which. [[pv5_price]] For the cheapest vans ranked on both bases, see <a href="/cheapest-electric-vans-uk/">the cheapest electric vans in the UK</a>.</p>
+    <p>From £18,495 excluding VAT after the grant, for the Maxus eDeliver 3. [[maxus_ed3]] Makers quote prices differently, some before the grant and some after, so the table says which. For the cheapest vans ranked on both bases, see <a href="/cheapest-electric-vans-uk/">the cheapest electric vans in the UK</a>.</p>
 {{price_table}}
     <p>Dealers often discount electric vans heavily, so these are starting points. The <a href="/commercial-electric-vehicles-uk/#grant">Zero Emission Van Grant</a>, which replaced the plug-in van grant in April 2026, takes up to £2,500 off small vans and £5,000 off larger ones, and the dealer applies it for you.</p>
 

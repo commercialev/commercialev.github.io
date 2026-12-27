@@ -829,6 +829,16 @@
    ]
   ]
  },
+ "maxus_ed3": {
+  "label": "Maxus eDeliver 3 price cut and specification, 8 September 2026, Fleet News",
+  "links": [
+   [
+    "fleetnews.co.uk",
+    "https://www.fleetnews.co.uk/news/maxus-edeliver-3",
+    false
+   ]
+  ]
+ },
  "milence": {
   "label": "Milence opens its first UK hub in Immingham, Fleet News",
   "links": [
@@ -950,16 +960,16 @@
   ]
  },
  "pv5_price": {
-  "label": "Kia PV5 UK pricing, Autotrader",
+  "label": "Kia PV5 Cargo price, checked 27 December 2026, Kia UK; short L1/H1 version, June 2026, Fleet News",
   "links": [
    [
-    "autotrader.co.uk",
-    "https://www.autotrader.co.uk/vans/content/kia-reveals-uk-specification-and-pricing-for-pv5-electric-vans",
+    "kia.com",
+    "https://www.kia.com/uk/pbv/lineup/pv5-cargo/",
     false
    ],
    [
-    "kia.com",
-    "https://www.kia.com/uk/pbv/government-grants/",
+    "fleetnews.co.uk",
+    "https://www.fleetnews.co.uk/news/kia-pv5-range-now-includes-smaller-van-and-seven-seater-mpv",
     false
    ]
   ]

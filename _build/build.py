@@ -39,6 +39,42 @@ def cost_per_mile_chart(text):
                          'Prices, dates and sources are in the table below.', legend=[('Electric', False), ('Diesel', True)])
 
 
+def cost_calculator(text):
+    """Running cost calculator for /diesel-vs-electric-vans/#calculator. Its starting figures come from that
+    page's cost table and the note under it, so the monthly price update changes them too."""
+    def price(row):
+        return re.search(rf'<tr><td>{row}</td><td>([\d.]+)p a ', text).group(1)
+    mpg = re.search(r'([\d.]+) mpg for the', text).group(1)
+    efficiency = re.search(r'([\d.]+) miles per kWh for the', text).group(1)
+    fields = [('miles', 'Miles a year', '10000', 1, 200000, 'numeric'),
+              ('share', 'Charging done at home or depot, %', '100', 0, 100, 'numeric'),
+              ('diesel', 'Diesel price, pence a litre', price('Diesel'), 1, 1000, 'decimal'),
+              ('mpg', 'Diesel van, miles per gallon', mpg, 1, 200, 'decimal'),
+              ('home', 'Home or depot electricity, pence a kWh', price('Electric, home, standard tariff'), 0, 500, 'decimal'),
+              ('rapid', 'Public charging, pence a kWh', price('Electric, public rapid charger'), 0, 500, 'decimal'),
+              ('efficiency', 'Electric van, miles per kWh', efficiency, 0.5, 10, 'decimal')]
+    rows = '\n'.join(f'          <div class="field"><label for="cost-{n}">{label}</label>'
+                     f'<input id="cost-{n}" name="{n}" type="text" inputmode="{mode}" autocomplete="off" value="{v}" data-min="{lo}" data-max="{hi}"></div>'
+                     for n, label, v, lo, hi, mode in fields)
+    return f'''    <section class="calculator" id="cost-calculator" aria-label="Running cost calculator" hidden>
+      <form id="cost-form" novalidate>
+        <div class="form-grid">
+{rows}
+        </div>
+        <p class="calc-actions"><button type="reset" class="calc-reset">Reset to our figures</button></p>
+      </form>
+      <p id="cost-error" class="form-status is-error" role="alert" hidden>Check the boxes outlined in orange: each needs a number, and most must be above zero.</p>
+      <div id="cost-result" class="calc-result" role="status">
+        <p class="calc-verdict" id="cost-out-verdict"></p>
+        <dl>
+          <div><dt>Diesel, a year</dt><dd><strong id="cost-out-diesel"></strong> <span id="cost-out-diesel-mile"></span></dd></div>
+          <div><dt>Electric, a year</dt><dd><strong id="cost-out-electric"></strong> <span id="cost-out-electric-mile"></span></dd></div>
+        </dl>
+      </div>
+    </section>
+    <script src="/js/cost-calculator.js?v=1" defer></script>'''
+
+
 def partials(path, text=''):
     """Shared parts for a hand-written page; path is relative to the site root."""
     current = '/' + path[:-len('index.html')] if path.endswith('index.html') else '/' + path
@@ -46,6 +82,8 @@ def partials(path, text=''):
              'footer': lib.footer_html(), 'guides-grouped': lib.guides_html('grouped'), 'guides-flat': lib.guides_html('flat')}
     if '<!-- partial:chart-cost-per-mile -->' in text:
         parts['chart-cost-per-mile'] = cost_per_mile_chart(text)
+    if '<!-- partial:cost-calculator -->' in text:
+        parts['cost-calculator'] = cost_calculator(text)
     for key in re.findall(r'<!-- partial:photo-([a-z-]+) -->', text):
         parts['photo-' + key] = photos.figure(key)
     return parts

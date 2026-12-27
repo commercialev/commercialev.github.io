@@ -132,6 +132,11 @@ for p in pages:
         if len(set(dates.values())) > 1:
             problems.append(f'{p}: dates disagree {dates}')
 
+for p in ('index.html', 'cheapest-electric-vans-uk/index.html', 'electric-vans-uk/index.html', 'small-electric-vans-compared/index.html'):
+    main = re.search(r'<main.*?</main>', open(p, encoding='utf-8').read(), re.S).group(0)
+    if lib.LOWEST_PRICE not in re.sub(r'<nav.*?</nav>|<table.*?</table>|<figure.*?</figure>', '', main, flags=re.S):
+        problems.append(f'{p}: text does not give the lowest van price in vans.json, {lib.LOWEST_PRICE}')
+
 build = subprocess.run([sys.executable, os.path.join(ROOT, 'build.py'), '--check'], capture_output=True, text=True)
 if build.returncode:
     problems.append('generated pages are out of date:\n' + build.stdout)

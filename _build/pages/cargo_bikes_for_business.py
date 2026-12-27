@@ -9,10 +9,10 @@ META = {
     'crumb': 'Cargo bikes for business',
     'h1': 'Electric cargo bikes for business and last-mile delivery',
     'published': '2026-12-14',
-    'modified': '2026-12-14',
+    'modified': '2026-12-27',
 }
 
-BODY = r'''    <p class="meta">Updated 14 December 2026. Every figure links to its source. Prices and funding change often, so check them before you buy. We're not paid by any manufacturer or dealer. <a href="/about/">How we check facts</a>.</p>
+BODY = r'''    <p class="meta">Updated 27 December 2026. Every figure links to its source. Prices and funding change often, so check them before you buy. We're not paid by any manufacturer or dealer. <a href="/about/">How we check facts</a>.</p>
     {{photo:cargo-bikes}}
     <p>An electric cargo bike is a pedal bike with a small motor and a box or platform for goods. In UK cities, parcel carriers and local businesses use them for last-mile delivery: the final leg from a depot or hub to the customer's door. They cost less to buy and run than a van, need no driving licence and can use cycle lanes, but they carry far less.</p>
 
@@ -56,7 +56,7 @@ BODY = r'''    <p class="meta">Updated 14 December 2026. Every figure links to i
         <tr><td>Four-wheeled, enclosed</td><td>EAV 2cubed</td><td>150kg [[cargo_types]]</td><td>about £12,145 [[cargo_types]]</td></tr>
       </tbody>
     </table></div>
-    <p>Two-wheelers are the cheapest and nimblest. Trikes and four-wheelers are more stable when stopped and can take bigger boxes, and enclosed four-wheelers keep goods and riders drier, but they cost more and are wider. Even after the grant, a new small electric van costs over £20,000 excluding VAT. <a href="/small-electric-vans-compared/#price">Small van prices</a></p>
+    <p>Two-wheelers are the cheapest and nimblest. Trikes and four-wheelers are more stable when stopped and can take bigger boxes, and enclosed four-wheelers keep goods and riders drier, but they cost more and are wider. Even after the grant, a new small electric van costs from about £18,500 excluding VAT. <a href="/small-electric-vans-compared/#price">Small van prices</a></p>
 
     <h2 id="payload">How much can a cargo bike carry compared with a van?</h2>
     <p>The examples above carry 150&ndash;200kg. [[cargo_types]] Small electric vans carry roughly 700&ndash;800kg and 2.9&ndash;4.4m³ of load space, so one van does the work of several bikes on heavy or bulky loads. <a href="/small-electric-vans-compared/#payload">Compare small vans</a> Cargo bikes suit parcels, food, documents, tools and spare parts rather than pallets or building materials.</p>

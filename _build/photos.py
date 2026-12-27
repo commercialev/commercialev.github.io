@@ -175,7 +175,7 @@ FIGURES = {
                              ('Volkswagen ID. Buzz Cargo', 'volkswagen-id-buzz-cargo'),
                              ('Kia PV5 Cargo', 'kia-pv5-cargo-grey'),
                              ('Vauxhall Vivaro-e, the earlier name for the Vivaro Electric', 'openreach-vauxhall-vivaro-e')]),
-    'cheapest': ('lead', [('The Kia PV5 Cargo, the cheapest new electric van after the grant', 'kia-pv5-cargo')]),
+    'cheapest': ('lead', [('The Kia PV5 Cargo, the second-cheapest new electric van after the grant', 'kia-pv5-cargo')]),
     'hybrid': ('tall', [('A Ford Transit Custom plug-in hybrid in sporty MS-RT trim', 'ford-transit-custom-phev')]),
     'cargo-bikes': ('tall', [('An Iceni Cycles trike with electric assist and a box for local deliveries', 'electric-cargo-trike')]),
     'charging': ('lead', [('Rapid chargers at Cullompton services on the M5 in Devon, May 2025', 'ionity-rapid-chargers')]),

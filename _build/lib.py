@@ -15,20 +15,29 @@ from icons import GUIDE_ICONS, icon
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 SITE = 'https://commercialevs.co.uk'
-CSS_VERSION = 12  # bump when css/site.css changes; build.py writes it into every page
+
+
+def load(name):
+    with open(os.path.join(ROOT, 'data', name), encoding='utf-8') as f:
+        return json.load(f)
+
+
+CSS_VERSION = 13  # bump when css/site.css changes; build.py writes it into every page
 
 NAV = [('/electric-vans-uk/', 'Vans'), ('/cheapest-electric-vans-uk/', 'Cheapest'),
        ('/charging-an-electric-van/', 'Charging'), ('/diesel-vs-electric-vans/', 'Diesel vs electric'),
        ('/commercial-electric-vehicles-uk/', 'Grants &amp; rules'), ('/electric-trucks-uk/', 'Trucks'),
        ('/electric-van-batteries/', 'Batteries'), ('/electric-van-fleets-uk/', 'Fleets')]
 
+LOWEST_PRICE = f"£{min(v['price_from'] for v in load('vans.json')['vans'] if 'price_from' in v):,}"
+
 # Every guide, for the guide cards (homepage, domain for sale, 404) and the footer.
 # (href, card title, card description, short footer label, group)
 GUIDES = [
-    ('/electric-vans-uk/', 'Electric vans compared', 'Range, payload and price for every main UK model', 'Electric vans compared', 'vans'),
+    ('/electric-vans-uk/', 'Electric vans compared', 'Range, payload and price for the main UK models', 'Electric vans compared', 'vans'),
     ('/small-electric-vans-compared/', 'Small electric vans head to head', 'E-Transit Courier vs Combo Electric vs Kangoo E-Tech vs Kia PV5', 'Small vans compared', 'vans'),
     ('/medium-electric-vans-compared/', 'Medium electric vans head to head', 'E-Transit Custom vs ID. Buzz Cargo vs Kia PV5 vs Vivaro Electric', 'Medium vans compared', 'vans'),
-    ('/cheapest-electric-vans-uk/', 'Cheapest electric vans', 'New electric vans ranked by price after the grant, from £22,645 plus VAT', 'Cheapest electric vans', 'vans'),
+    ('/cheapest-electric-vans-uk/', 'Cheapest electric vans', f'New electric vans ranked by price after the grant, from {LOWEST_PRICE} plus VAT', 'Cheapest electric vans', 'vans'),
     ('/plug-in-hybrid-vans-uk/', 'Plug-in hybrid vans', 'Caddy eHybrid, Transit Connect, Transporter and Transit Custom PHEV: range, grants and tax', 'Plug-in hybrid vans', 'vans'),
     ('/cargo-bikes-for-business/', 'Cargo bikes for business', 'E-cargo bike rules, costs and funding, and cargo bikes vs vans for last-mile delivery', 'Cargo bikes for business', 'vans'),
     ('/charging-an-electric-van/', 'Charging an electric van', 'How long it takes, what it costs, and chargers for home and depot', 'Charging an electric van', 'costs'),
@@ -43,11 +52,6 @@ GROUPS = [('vans', 'Choose a van'), ('costs', 'Costs, grants and rules'), ('more
 SALE_PAGE = '/domain-for-sale/'
 BRAND_MARK = ('<svg class="brand-mark" viewBox="0 0 32 32" width="30" height="30" aria-hidden="true" focusable="false">'
               '<rect width="32" height="32" rx="8" fill="currentColor"/><path d="M18 4 8 18h7l-2 10 11-15h-7z" fill="#06210f"/></svg>')
-
-
-def load(name):
-    with open(os.path.join(ROOT, 'data', name), encoding='utf-8') as f:
-        return json.load(f)
 
 
 SOURCES = load('sources.json')

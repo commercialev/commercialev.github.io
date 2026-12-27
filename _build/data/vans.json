@@ -1,5 +1,5 @@
 {
- "as_of": "2026-12-14",
+ "as_of": "2026-12-27",
  "note": "One record per van. Every displayed figure is {\"v\": value, \"src\": [source keys in sources.json]}. Pages render their tables from this file, so change a figure here and rebuild. range_miles and price_from are plain numbers used only for sorting and sums.",
  "vans": [
   {
@@ -154,6 +154,52 @@
    "range_miles": 186
   },
   {
+   "id": "edeliver3",
+   "size": "small",
+   "name": "Maxus eDeliver 3",
+   "compare_name": "Maxus eDeliver 3",
+   "battery": {
+    "v": "50kWh",
+    "src": [
+     "maxus_ed3"
+    ]
+   },
+   "range": {
+    "v": "141 miles",
+    "src": [
+     "maxus_ed3"
+    ]
+   },
+   "payload": {
+    "v": "1,045kg",
+    "src": [
+     "maxus_ed3"
+    ]
+   },
+   "load": {
+    "v": "4.8m³",
+    "src": [
+     "maxus_ed3"
+    ]
+   },
+   "dc": {
+    "v": "no current UK figure found; ask the dealer",
+    "src": []
+   },
+   "towing": {
+    "v": "no current UK figure found; ask the dealer",
+    "src": []
+   },
+   "price": {
+    "v": "£18,495 after the £5,000 grant",
+    "src": [
+     "maxus_ed3"
+    ]
+   },
+   "price_from": 18495,
+   "range_miles": 141
+  },
+  {
    "id": "etc",
    "size": "medium",
    "name": "Ford E-Transit Custom",
@@ -304,21 +350,23 @@
     ]
    },
    "payload": {
-    "v": "790kg",
+    "v": "800kg",
     "src": [
-     "pv5_spec"
+     "pv5_price"
     ]
    },
    "payload_detail": {
-    "v": "690–790kg",
+    "v": "690–800kg",
     "src": [
-     "pv5_rev"
+     "pv5_rev",
+     "pv5_price"
     ]
    },
    "load": {
-    "v": "4.4–5.1m³",
+    "v": "4.0–5.1m³",
     "src": [
-     "pv5_rev"
+     "pv5_rev",
+     "pv5_price"
     ]
    },
    "dc": {
@@ -332,7 +380,7 @@
     "src": []
    },
    "price": {
-    "v": "£27,645 before the grant (£30,145 long range); £22,645 after",
+    "v": "£27,595 before the £5,000 grant; about £22,595 after",
     "src": [
      "pv5_price"
     ]
@@ -343,7 +391,7 @@
    "cell_src": [
     "pv5"
    ],
-   "price_from": 22645,
+   "price_from": 22595,
    "range_miles": 258
   },
   {

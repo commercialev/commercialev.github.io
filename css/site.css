@@ -543,7 +543,7 @@ p, li { text-wrap: pretty; }
 .doc table.models td { white-space: normal; }
 .doc table.models td:first-child { width: 40%; min-width: 9em; }
 .doc table.fleets td:first-child { white-space: normal; width: 22%; }
-.doc table.wide td { white-space: normal; }
+.doc table.wide td, .doc table.wide thead th { white-space: normal; }
 .doc table.wide td:first-child { width: 26%; }
 .doc table.compare { min-width: 640px; }
 .doc table.compare td:first-child, .doc table.compare th:first-child { position: sticky; left: 0; z-index: 1; width: 18%; background: var(--card); box-shadow: 1px 0 0 var(--line); }

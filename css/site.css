@@ -538,7 +538,7 @@ p, li { text-wrap: pretty; }
 .doc th, .doc td { padding: 11px 14px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
 .doc thead th { background: var(--surface); color: var(--ink); font-size: .82rem; font-weight: 700; letter-spacing: .01em; white-space: nowrap; }
 .doc tbody tr:last-child > * { border-bottom: 0; }
-.doc tbody tr:hover > * { background: color-mix(in srgb, var(--brand-tint) 55%, transparent); }
+.doc tbody tr:hover > * { background: color-mix(in srgb, var(--brand-tint) 55%, var(--card)); }
 .doc td:first-child { white-space: nowrap; color: var(--ink); font-weight: 500; }
 .doc table.models td { white-space: normal; }
 .doc table.models td:first-child { width: 40%; min-width: 9em; }
@@ -553,12 +553,28 @@ p, li { text-wrap: pretty; }
 @media (max-width: 640px) {
   .doc th, .doc td { padding: 9px 8px; }
   .doc table { font-size: .86rem; }
-  .doc td:first-child { white-space: normal; }
+  /* Keep the row's name in view when a table is wider than the phone */
+  .doc td:first-child, .doc th:first-child { position: sticky; left: 0; z-index: 1; white-space: normal; background: var(--card); box-shadow: 1px 0 0 var(--line); }
+  .doc thead th:first-child { background: var(--surface); }
 }
 @media (max-width: 400px) {
   .doc table.wide { font-size: .8rem; }
   .doc table.wide th, .doc table.wide td { padding: 8px 5px; }
 }
+
+/* Running cost calculator (/js/cost-calculator.js) */
+.calculator { margin: 20px 0; padding: 22px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); }
+@media (max-width: 480px) { .calculator { padding: 18px 14px; } }
+.calculator .field { justify-content: flex-end; }
+.calculator .field input { font-variant-numeric: tabular-nums; }
+.calc-actions { margin: 14px 0 0; }
+.calc-reset { padding: 6px 0; border: 0; background: none; color: var(--link); font: inherit; font-size: .92rem; text-decoration: underline; text-underline-offset: .2em; cursor: pointer; }
+.calc-result { margin-top: 14px; padding: 18px 20px; border-radius: var(--radius); background: var(--brand-tint); }
+.calc-result .calc-verdict { margin: 0 0 12px; color: var(--ink); font-size: 1.15rem; font-weight: 700; }
+.calc-result dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin: 0; }
+.calc-result dt { font-size: .85rem; }
+.calc-result dd { margin: 0; font-variant-numeric: tabular-nums; }
+.calc-result dd strong { display: block; font-size: 1.5rem; letter-spacing: -.02em; }
 
 /* Charts */
 .doc figure.chart { margin: 24px 0 8px; }

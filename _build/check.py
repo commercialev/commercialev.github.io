@@ -3,12 +3,16 @@
 
     python3 _build/check.py
 
-Checks: JSON-LD parses; internal links, anchors and assets exist; citations
+Checks: JSON-LD parses; ids are unique; internal links, anchors and assets exist; citations
 match the sources list and are numbered in order; tables are wrapped; every
 photo shows its credit; every page uses the current stylesheet version and the same navigation; every
 indexable page is in sitemap.xml; titles are 60 characters or fewer; generated
-pages match a fresh build.
+pages match a fresh build. SEO basics on every page: language, viewport, one h1
+and no skipped heading levels, alt text; and on every indexable page: canonical,
+robots, a unique description, social sharing tags, and an "Updated" line and
+dateModified that agree with sitemap.xml.
 """
+import datetime
 import glob
 import html
 import json
@@ -29,6 +33,13 @@ ids = {p: set(re.findall(r'id="([^"]+)"', open(p, encoding='utf-8').read())) for
 sitemap = open('sitemap.xml', encoding='utf-8').read()
 NOT_INDEXED = {'404.html', 'privacy/index.html'}
 problems = []
+descriptions = {}
+SOCIAL = [('property', 'og:' + k) for k in ('type', 'title', 'description', 'url', 'image', 'image:width', 'image:height', 'image:alt')] + [('name', 'twitter:card')]
+
+
+def meta(s, name, attr='name'):
+    m = re.search(rf'<meta {attr}="{name}" content="([^"]*)"', s)
+    return html.unescape(m.group(1)) if m else None
 
 
 def target(url):
@@ -59,6 +70,9 @@ for p in pages:
                 problems.append(f'{p}: broken link {ref}')
             elif '#' in ref and ref.split('#')[1] not in ids.get(t, set()):
                 problems.append(f'{p}: missing anchor {ref}')
+    all_ids = re.findall(r' id="([^"]+)"', s)
+    if len(all_ids) != len(set(all_ids)):
+        problems.append(f'{p}: duplicate ids {sorted({i for i in all_ids if all_ids.count(i) > 1})}')
     cited = set(re.findall(r'href="#s(\d+)"', s))
     listed = re.findall(r'<li id="s(\d+)"', s)
     if listed and cited != set(listed):
@@ -83,10 +97,40 @@ for p in pages:
     title = html.unescape(re.search(r'<title>(.*?)</title>', s).group(1))
     if len(title) > 60:
         problems.append(f'{p}: title is {len(title)} characters')
+    if '<html lang="en-GB">' not in s or not meta(s, 'viewport'):
+        problems.append(f'{p}: lang or viewport missing')
+    levels = [int(n) for n in re.findall(r'<h([1-6])[ >]', s)]
+    if levels.count(1) != 1 or any(b > a + 1 for a, b in zip(levels, levels[1:])):
+        problems.append(f'{p}: needs exactly one h1 and no skipped heading levels {levels}')
+    if any(' alt="' not in img for img in re.findall(r'<img[^>]*>', s)):
+        problems.append(f'{p}: image without alt')
     if p not in NOT_INDEXED:
         url = lib.SITE + '/' + ('' if p == 'index.html' else p[:-len('index.html')])
-        if f'<loc>{url}</loc>' not in sitemap:
+        entry = re.search(rf'<loc>{re.escape(url)}</loc>\s*<lastmod>([^<]+)</lastmod>', sitemap)
+        if not entry:
             problems.append(f'{p}: not in sitemap.xml')
+        if f'<link rel="canonical" href="{url}">' not in s:
+            problems.append(f'{p}: canonical is not {url}')
+        if not (meta(s, 'robots') or '').startswith('index, follow'):
+            problems.append(f'{p}: robots is not index, follow')
+        desc = meta(s, 'description') or ''
+        if not 70 <= len(desc) <= 160:
+            problems.append(f'{p}: description is {len(desc)} characters')
+        if desc in descriptions:
+            problems.append(f'{p}: same description as {descriptions[desc]}')
+        descriptions[desc] = p
+        missing = [name for attr, name in SOCIAL if not meta(s, name, attr)]
+        if missing:
+            problems.append(f'{p}: missing {", ".join(missing)}')
+        dates = {'sitemap lastmod': entry and entry.group(1)}
+        modified = re.search(r'"dateModified": "([^"]+)"', s)
+        updated = re.search(r'Updated (\d{1,2} [A-Z][a-z]+ \d{4})', s)
+        if modified:
+            dates['dateModified'] = modified.group(1)
+        if updated:
+            dates['Updated line'] = datetime.datetime.strptime(updated.group(1), '%d %B %Y').date().isoformat()
+        if len(set(dates.values())) > 1:
+            problems.append(f'{p}: dates disagree {dates}')
 
 build = subprocess.run([sys.executable, os.path.join(ROOT, 'build.py'), '--check'], capture_output=True, text=True)
 if build.returncode:

@@ -15,7 +15,7 @@ from icons import GUIDE_ICONS, icon
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 SITE = 'https://commercialevs.co.uk'
-CSS_VERSION = 11  # bump when css/site.css changes; build.py writes it into every page
+CSS_VERSION = 12  # bump when css/site.css changes; build.py writes it into every page
 
 NAV = [('/electric-vans-uk/', 'Vans'), ('/cheapest-electric-vans-uk/', 'Cheapest'),
        ('/charging-an-electric-van/', 'Charging'), ('/diesel-vs-electric-vans/', 'Diesel vs electric'),
@@ -32,7 +32,7 @@ GUIDES = [
     ('/plug-in-hybrid-vans-uk/', 'Plug-in hybrid vans', 'Caddy eHybrid, Transit Connect, Transporter and Transit Custom PHEV: range, grants and tax', 'Plug-in hybrid vans', 'vans'),
     ('/cargo-bikes-for-business/', 'Cargo bikes for business', 'E-cargo bike rules, costs and funding, and cargo bikes vs vans for last-mile delivery', 'Cargo bikes for business', 'vans'),
     ('/charging-an-electric-van/', 'Charging an electric van', 'How long it takes, what it costs, and chargers for home and depot', 'Charging an electric van', 'costs'),
-    ('/diesel-vs-electric-vans/', 'Diesel vs electric vans', 'Cost per mile, tax, ULEZ and when new diesel vans end', 'Diesel vs electric vans', 'costs'),
+    ('/diesel-vs-electric-vans/', 'Diesel vs electric vans', 'Running cost calculator, cost per mile, tax, ULEZ and when new diesel vans end', 'Diesel vs electric vans', 'costs'),
     ('/clean-air-zones-vans/', 'Clean air zones and ULEZ for vans', 'Daily charges, hours and yearly costs in every UK zone, and what electric vans pay', 'Clean air zones and ULEZ', 'costs'),
     ('/commercial-electric-vehicles-uk/', 'Grants, tax and rules', 'The plug-in van grant, the ZEV mandate and driving a heavier electric van on a car licence', 'Grants, tax and rules', 'costs'),
     ('/electric-trucks-uk/', 'Electric trucks and HGVs', 'The 2026 truck grant, models and range, and when new diesel lorries end', 'Electric trucks and HGVs', 'more'),

@@ -24,7 +24,8 @@ Generated pages carry a comment at the top saying so. Edit the source, not the H
 
 ```sh
 python3 _build/build.py          # rebuild the generated pages
-python3 _build/check.py          # check every page (links, citations, sitemap, nav, stale builds)
+python3 _build/check.py          # check every page (links, citations, SEO tags, dates, sitemap, nav, stale builds)
+python3 _build/touch.py 2026-12-27 about home   # set the date on pages you changed
 ```
 
 - **Change a van figure:** edit `data/vans.json`, rebuild. Each figure is
@@ -45,8 +46,9 @@ python3 _build/check.py          # check every page (links, citations, sitemap, 
   run `build.py`. Generated pages get them from `page()`. Hand-written pages
   get them between `<!-- partial:NAME -->` and `<!-- /partial:NAME -->`
   markers (`theme`, `assets`, `header`, `footer`, `guides-grouped`,
-  `guides-flat`, `chart-cost-per-mile`, `photo-KEY`): never edit inside a marker, because `build.py` overwrites it
-  and `check.py` fails until the page matches.
+  `guides-flat`, `chart-cost-per-mile`, `cost-calculator`, `photo-KEY`): never
+  edit inside a marker, because `build.py` overwrites it and `check.py` fails
+  until the page matches.
 - **New guide:** add it to `GUIDES` in `lib.py` (it then appears in the
   homepage, domain for sale and 404 cards and the footer), give it an icon in
   `GUIDE_ICONS` in `icons.py` and, if it needs a top-level link, add it to `NAV`.
@@ -65,6 +67,10 @@ python3 _build/check.py          # check every page (links, citations, sitemap, 
   `/diesel-vs-electric-vans/` sits between `chart-cost-per-mile` partial
   markers and is drawn from that page's own cost table, so updating the table
   and running `build.py` updates the chart.
+- **Running cost calculator:** `/js/cost-calculator.js` on
+  `/diesel-vs-electric-vans/#calculator`. `build.py` draws the form
+  (`cost-calculator` marker) with starting figures from that page's cost table
+  and the note under it. If the script changes, bump its `?v=` in `build.py`.
 - **New page:** add a page or its URL to `sitemap.xml`; `check.py` flags any
   indexable page missing from it.
 
@@ -92,10 +98,14 @@ engines and AI answers quote, so stale ones cost traffic.
    the same two pages.
 5. **ZEV mandate and grants:** check for a government decision on the ZEV
    mandate review and any change to the van or truck grants.
-6. **Dates:** for each page you changed, update its "Updated" line, its
-   `dateModified` and its `lastmod` in `sitemap.xml`. If a figure was wrong
-   rather than just out of date, add it to the corrections log on `/about/`.
-7. Run `build.py` and `check.py`.
+6. **Van prices:** search for price cuts and new entry-level versions from every
+   maker, including ones not listed yet, and update `data/vans.json`. The
+   homepage and guide cards take the lowest price from it.
+7. **Dates:** run `touch.py` with the date and the pages you changed (`home` for
+   the homepage). It sets the "Updated" line, `dateModified` and `lastmod`. If a
+   figure was wrong rather than just out of date, add it to the corrections log
+   on `/about/`.
+8. Run `build.py` and `check.py`.
 
 ## Analytics and cookies
 
